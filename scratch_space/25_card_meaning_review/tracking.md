@@ -17,8 +17,8 @@ word (card-sense review), level by level from C1. Analysis and decisions in
 | -- | ----------------------- | ------------------------------------ | ------ |
 | 1  | Level-ordered worklists | [`01_worklists.md`](01_worklists.md) | done |
 | 2  | Pilot of 600            | [`02_pilot.md`](02_pilot.md)         | done |
-| 3  | The waves, by level     | [`03_waves.md`](03_waves.md)         | in progress |
-| 4  | Rebuild and release     | [`04_rebuild.md`](04_rebuild.md)     | planned |
+| 3  | The waves, by level     | [`03_waves.md`](03_waves.md)         | done |
+| 4  | Rebuild and release     | [`04_rebuild.md`](04_rebuild.md)     | done |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
 
@@ -39,3 +39,5 @@ Append-only. Newest at the bottom.
 - 2026-12-05 : C2 wave 3 (`717f374`): w0051 to w0055 (1,251 words), s0023 to s0027 (1,000 cards, gold 10/10); all accepted. Re-check queue adds chatinar, carregue. Totals 5,179 meanings, 4,785 one-word cards; gold 71/75. Estimate: about 61 batches, about 19 of the 36 weekly points. C2 left: about 6 meaning and 11 card-sense batches.
 - 2026-12-05 : the 5-hour limit stopped C2 wave 4 mid-run (about 62 batches into the first window); w0056 to w0058 had applied. The 16:03 timer resumed the eight stopped agents (w0059 to w0061, s0028 to s0032) on their reserved batches. Measured: a full session window is about 62 batches; at the session-to-weekly ratio of the 22 run (about 0.14), that window cost about 13 weekly points, so about 23 of the 36 remain.
 - 2026-12-05 : C2 waves 4 and 5 (`4f33b17`, `7314e09`): w0056 to w0066, s0028 to s0038; gold 20/21 (the um miss again, gold writes nothing). Fixes by the main session: Erevan linked from the s0030 notes; linguado "French kiss" restored (real pt-PT slang). C2 is done for both kinds; B2 meanings started in wave 5. Left: 1,231 meanings (B2 429, B1 438, A2 213, A1 151) and 693 one-word cards, sent as one final wave w0067 to w0079, s0039 to s0042 at 16:08. Estimate: about 17 weekly points used of 36.
+- 2026-12-05 : phase 3 done (`9345b25`): B2 to A1 in one final wave, w0067 to w0079 and s0039 to s0042, plus re-checks w9005 (C2 queue, 14 of 36 dropped) and w9006 (6 words: índia kept as a person noun, mar off March, ipsilone and hipsilo dropped, realizar and instância anglicisms restored). Both worklists done; gold 98/104. Estimate: about 20 weekly points used of 36. Phase 4 started 16:13.
+- 2026-12-05 : phase 4 done: corpus rebuilt (seed restored and re-parquetized), quality gate clean, `make check` 633 passed; CHANGELOG 0.13.0, version bump, local tag v0.13.0. Folder closed at 16:21, well inside the budget (about 21 of the 36 weekly points by estimate). The rulebook wording behind the um and homens gold misses is parked in `open_points.md`.

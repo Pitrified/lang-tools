@@ -1,5 +1,5 @@
 ---
-status: planned
+status: done
 ---
 
 # Phase 4 - Rebuild and release
@@ -19,3 +19,14 @@ The corpus rebuilt with the new curated rows, and a release. Context:
 ## Done when
 
 - `make check` passes on the rebuilt corpus; the release commit and tag exist locally.
+
+## What the implementation found
+
+- The rebuild rewrote the committed sample seed (lemmas, look-alikes and senses); it was restored
+  and `data/bootstrap/lexicon/` re-made from it with `parquetize_seed`, as in folders 22 to 24.
+- Quality gate: no FAIL. pt lemmas 62,713 to 61,954, pt senses 151,532 to 150,216, look-alikes
+  10,310 to 10,232; manifest: 2,794 member-form drops, 1,017 sense additions (0 stale), 8,373
+  best-sense pins (2 stale).
+- Spot checks on the rebuilt corpus: *honrado* "honourable" and *espacial* "spatial" kept a
+  card after their wrong meanings were dropped; *crioulo* "creole", *Erevan* linked.
+- `make check`: 633 passed, 1 skipped.

@@ -182,3 +182,14 @@ Unlike *pêlo* / *pelo*, there is no homograph to protect (*cocô* "droppings" i
 A fix is a respelling in the build's spelling stage, or a sense addition for *coco* and a drop
 of *côco*; other pre-1971 circumflexes may be in the same state.
 Found by the card-sense review batch s0015 in `25_card_meaning_review`.
+
+## Two card-sense rules that reviewers misread
+
+The card-sense gold misses of `25_card_meaning_review` repeat on two items:
+pt *um* (pinned the article "a", the gold wants "one"; the rule on grammatical words says pin
+"one") and pt *homens* (removed with `x` as a "wrong link" plural, where the inflected-form rule
+links it to "man" with a form note).
+The "wrong link" rule names *homens* as a cause of a wrong link, which reads as "drop the word".
+A fix is a rewording in `docs/guides/sense_review.md`, a deliberate rulebook change since its hash
+is on every row. Gold labels write nothing, so the corpus is unaffected.
+Found in `25_card_meaning_review/03_waves.md`.

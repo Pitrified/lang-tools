@@ -1,5 +1,5 @@
 ---
-status: in progress
+status: done
 ---
 
 # Phase 3 - The waves, by level
@@ -23,3 +23,17 @@ rule of Q2 stops it. Context: [`00_start.md`](00_start.md) (Q1, Q2, Q4).
 ## Done when
 
 - The scope of Q1 is reviewed, or the budget rule stopped it and the rest is parked.
+
+## What the implementation found
+
+- The whole scope fit in the budget: 7,527 of 7,527 meanings and 7,678 of 7,678 one-word cards,
+  in 85 meaning batches (re-checks `w9004` to `w9006` included) and 53 card-sense batches. The
+  5-hour limit stopped one wave mid-run; the timer resumed the stopped agents on their batches.
+- Card-sense gold agreement 98/104. Two misses repeat and point at rulebook wording, left for a
+  later change since the hash is on every row: *um* (pinned the article "a", the gold wants
+  "one") and *homens* (removed as a "wrong link" plural, where the inflected-form rule links it to
+  "man" with a form note).
+- Medium effort read like high on both kinds (about one batch in four).
+- Hand fixes by the main session: the re-checks, Erevan linked from a notes line, *linguado*
+  "French kiss" restored (regional sense), and the anglicisms *realizar* "realize" and
+  *instância* "instance" kept as common pt-BR uses.

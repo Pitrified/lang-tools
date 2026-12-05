@@ -7,6 +7,36 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.13.0] - 2026-12-05
+
+Every pt drill card's meaning has now been read by a review. The pt words of the 6,051 card
+meanings with two pt words or more were labelled keep, a form of another word, or drop
+(16,699 words: 1,125 dropped, 478 forms), and the 7,295 cards whose meaning has no other pt word
+were checked for the meaning they show (454 pinned, 380 meanings added, 299 wrong links dropped,
+62 words removed). The work was done by Claude subagents under the two written rulebooks,
+level by level from C1 (card-sense gold 72/75).
+
+### Added
+
+- `meaning_review.LEVEL_ORDER`, `level_rank` and `meaning_level`: the meaning worklist goes in
+  level order (C1, C2, B2, B1, A2, A1, then no level). `by_concept` is public.
+- `sense_review.build_sole_meaning_worklist` and `sense_review_cli worklist --sole-meaning`:
+  the pt drill cards whose meaning has no other pt word, in the same level order, then by
+  frequency. It replaces the pt part of the worklist; a lemma already reviewed stays reviewed.
+
+### Changed
+
+- `docs/guides/sense_review.md` (rulebook hash changed): a misspelling is `x` with its reason
+  unless the spelling is itself a word (pt *numero*, *marco*), and a real word's meaning is looked
+  up under two or three English words before an `x`.
+
+### Data
+
+- pt lemmas 62,713 to 61,954, pt senses down 1,316 (manual senses up 382), look-alikes 10,310 to
+  10,232. The committed sample seed is unchanged.
+
+---
+
 ## [0.12.0] - 2026-11-26
 
 A false friend's look-alike now says whether its main meaning is one the pt word has too:

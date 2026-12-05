@@ -1,6 +1,6 @@
 ---
-status: in progress
-priority: 1
+status: done
+priority: 0
 description: |
   Review the card meanings no review has read: the pt words of the 5,954 card meanings with two
   pt words or more (meaning review), and the 7,293 cards whose meaning has only them as pt word
