@@ -16,8 +16,8 @@ word (card-sense review), level by level from C1. Analysis and decisions in
 | #  | Phase                   | Plan                                 | Status |
 | -- | ----------------------- | ------------------------------------ | ------ |
 | 1  | Level-ordered worklists | [`01_worklists.md`](01_worklists.md) | done |
-| 2  | Pilot of 600            | [`02_pilot.md`](02_pilot.md)         | in progress |
-| 3  | The waves, by level     | [`03_waves.md`](03_waves.md)         | planned |
+| 2  | Pilot of 600            | [`02_pilot.md`](02_pilot.md)         | done |
+| 3  | The waves, by level     | [`03_waves.md`](03_waves.md)         | in progress |
 | 4  | Rebuild and release     | [`04_rebuild.md`](04_rebuild.md)     | planned |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
@@ -30,3 +30,4 @@ Append-only. Newest at the bottom.
   two pt words or more unreviewed, 7,293 one-word cards not sense-reviewed); Q1 to Q6 raised.
 - 2026-12-05 : Q1 to Q6 answered (Q1 C1 first; Q2 this week's 36 weekly points only, sessions to 16:00 and 21:00, week end 22:00; Q3 to Q6 as recommended); folded in.
 - 2026-12-05 : phase 1 done (`3109844`): both worklists by level, C1 first; 6,048 meanings and 7,293 one-word cards to review. Open points removed. Phase 2 started.
+- 2026-12-05 : phase 2 done (`94d9b25`): pilot of 200 C1 meanings (563 words) and 400 C1 cards, read by hand; sense rulebook gained the misspelling and lookup-before-x rules, re-check m0011. Phase 3 started.
