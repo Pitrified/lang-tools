@@ -120,6 +120,14 @@ one whose pt words include the word's base word (*criar* for *cria* and *criada*
   `proper noun, stored lowercase`; when the capitalised word is not in the corpus with that
   meaning, write it in the notes file (below). A lowercase word that is a real word with its own
   meaning keeps it (pt *natal* "native, of birth", *índia* "an Indigenous woman").
+- **A misspelling is not a card.** A spelling no pt-PT or pt-BR dictionary lists, most often a
+  word without its accent (pt *lingua* for *língua*, *facil*, *economico*, *homicidio*), is `x`
+  with the reason `misspelling of "língua"`; do not add the right word's meaning to it.
+  When the unaccented spelling is itself a word, it is that word: pt *numero* is "I number" (a
+  form of *numerar*, linked with a form note), *marco* is a landmark, *faca* a knife.
+- **Look a meaning up before an `x` on a real word.** When a real word's listed senses are all
+  wrong, search its everyday meaning with `concepts` under two or three English words (pt
+  *reitoria*: *rectorate*, *rectorship*) and add it; `x` a real word only when no concept fits.
 - **Anything else wrong** that these rules do not name: label it as best you can and say what is
   wrong in the reason. Reasons are read and tallied after the review, so say it plainly.
 - **When you do not know the word well**, keep the card and mark the line `!`.
