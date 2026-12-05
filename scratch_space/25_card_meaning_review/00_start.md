@@ -1,5 +1,5 @@
 ---
-status: draft
+status: in progress
 priority: 1
 description: |
   Review the card meanings no review has read: the pt words of the 5,954 card meanings with two

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: done
 ---
 
 # Phase 1 - Level-ordered worklists
@@ -25,3 +25,12 @@ Context: [`00_start.md`](00_start.md) (Q3).
 
 - `make check` passes; `status` of both CLIs shows the counts in `00_start.md` (to within a
   rebuild's drift), and the first served batch of each is C1.
+
+## What the implementation found
+
+- Built by a Sonnet subagent at high effort from this file; accepted as is (`3109844`).
+  `make check`: 633 passed.
+- `meaning_review_cli worklist`: 7,527 meanings, 1,479 of them reviewed (the other reviewed
+  meanings left the list in rebuilds), 6,048 left. `sense_review_cli worklist --language pt
+  --sole-meaning`: 7,678 cards, 385 reviewed, 7,293 left. The first served batch of each is C1.
+- The lead worklist is rebuilt with the members, unchanged in order (129, all reviewed).
