@@ -23,6 +23,8 @@ from lang_tools.lexicon.ingestion.meaning_review import build_member_worklist
 from lang_tools.lexicon.ingestion.meaning_review import drill_cards
 from lang_tools.lexicon.ingestion.meaning_review import form_of
 from lang_tools.lexicon.ingestion.meaning_review import is_verb_form
+from lang_tools.lexicon.ingestion.meaning_review import level_rank
+from lang_tools.lexicon.ingestion.meaning_review import meaning_level
 from lang_tools.lexicon.ingestion.meaning_review import recheck_batch
 from lang_tools.lexicon.ingestion.meaning_review import render_batch
 from lang_tools.lexicon.ingestion.meaning_review import review_status
@@ -137,6 +139,82 @@ def test_worklists_pick_the_meanings() -> None:
     assert eternal.cards == ["eterna", "eterno"]
     leads = build_lead_worklist(store, cards)
     assert [item.concept_id for item in leads] == [C_CAREER]
+
+
+def _leveled_store(meanings: dict[str, list[str | None]]) -> LexiconStore:
+    """Return a store of pt words, one concept per hash, each word with its level."""
+    lemmas = []
+    concepts = []
+    senses = []
+    for hash_, levels in meanings.items():
+        cid = f"c__m{hash_}__{hash_:0>12}"
+        concepts.append(Concept(id=cid, definitions={"en": f"meaning {hash_}"}))
+        for n, level in enumerate(levels):
+            lemma = Lemma(text=f"w{'abcdefghij'[int(hash_)]}{'xyz'[n]}", language="pt")
+            lemmas.append(lemma)
+            senses.append(
+                Sense(
+                    lemma_id=lemma.id,
+                    concept_id=cid,
+                    sense_frequency=4.0,
+                    token_frequency=4.0,
+                    cefr_level=level,
+                )
+            )
+    return LexiconStore.from_models(
+        lemmas=lemmas,
+        concepts=concepts,
+        senses=senses,
+        lookalikes=[],
+        concept_relations=[],
+        sense_relations=[],
+    )
+
+
+def test_member_worklist_goes_by_level_then_concept_key() -> None:
+    """A meaning's level is the lowest of its cards; upper levels come first."""
+    store = _leveled_store(
+        {
+            "1": ["C2", "A2"],  # A2
+            "2": ["C1", "C1"],  # C1
+            "3": ["C1", "B1"],  # B1
+            "4": ["C1", "C2"],  # C1, after 2 by concept key
+            "5": ["A1", "B2"],  # A1
+            "6": ["C2"],  # one pt word: not listed
+            "7": [None, None],  # no level: last
+            "8": ["C2", "C2"],  # C2
+            "9": ["B2", "C2"],  # B2
+        }
+    )
+    members = build_member_worklist(drill_cards(store))
+    keys = [concept_key(item.concept_id) for item in members]
+    assert keys == [f"{n:0>12}" for n in (2, 4, 8, 9, 3, 1, 5, 7)]
+    assert [item.rank for item in members] == list(range(8))
+
+
+def test_level_rank_puts_unknown_levels_last() -> None:
+    order = [level_rank(level) for level in ("C1", "C2", "B2", "B1", "A2", "A1", None)]
+    assert order == [0, 1, 2, 3, 4, 5, 6]
+    assert meaning_level([]) is None
+
+
+def test_reordered_worklist_keeps_reviewed_meanings_reviewed(tmp_path: Path) -> None:
+    """The log is keyed by concept, so a new order does not serve a meaning twice."""
+    store = _store()
+    save_worklist(tmp_path, MEMBER_PREFIX, build_member_worklist(drill_cards(store)))
+    first = serve_batch(tmp_path, store, batch="w0001", size=1)
+    assert len(first) == 1
+    labels = "\n".join(f"{n} k" for n in _numbers(first).values())
+    apply_batch(tmp_path, "w0001", labels, guide_path=tmp_path / "guide.md")
+    # A reordered rebuild lists the same meanings; the reviewed one stays reviewed.
+    save_worklist(
+        tmp_path,
+        MEMBER_PREFIX,
+        list(reversed(build_member_worklist(drill_cards(store)))),
+    )
+    second = serve_batch(tmp_path, store, batch="w0002", size=2)
+    assert [item.concept_key for item in second] != [first[0].concept_key]
+    assert len(second) == 1
 
 
 def test_verb_forms() -> None:

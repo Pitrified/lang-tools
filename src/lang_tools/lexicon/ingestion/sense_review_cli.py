@@ -2,7 +2,7 @@
 
 Usage, with ``CLI=lang_tools.lexicon.ingestion.sense_review_cli``::
 
-    uv run python -m $CLI worklist --language pt
+    uv run python -m $CLI worklist --language pt [--sole-meaning]
     uv run python -m $CLI worklist-removed --language pt
     uv run python -m $CLI import-gold
     uv run python -m $CLI serve --batch s0001
@@ -16,6 +16,8 @@ Usage, with ``CLI=lang_tools.lexicon.ingestion.sense_review_cli``::
     uv run python -m $CLI add --language pt --word sim --key 0123456789ab --reason ".."
     uv run python -m $CLI drop --language pt --word yes --key 0123456789ab --reason ".."
 
+``worklist --sole-meaning`` (pt only) lists the cards whose meaning has one pt
+word instead of the most frequent ones, by level and then frequency.
 ``serve`` and ``recheck`` print the batch's lines to stdout (gold items look
 like the others); ``recheck`` serves listed worklist lemmas again (one lemma id
 per line), and with ``--shadow`` as a second review that writes no curated row.
@@ -35,6 +37,7 @@ from pathlib import Path
 import sys
 
 from lang_tools.lexicon import get_store
+from lang_tools.lexicon.ingestion.meaning_review import LANGUAGE
 from lang_tools.lexicon.ingestion.review_batches import LabelError
 from lang_tools.lexicon.ingestion.sense_review import DEFAULT_BATCH_SIZE
 from lang_tools.lexicon.ingestion.sense_review import DEFAULT_GOLD_PER_BATCH
@@ -45,6 +48,7 @@ from lang_tools.lexicon.ingestion.sense_review import SenseWorkItem
 from lang_tools.lexicon.ingestion.sense_review import add_sense
 from lang_tools.lexicon.ingestion.sense_review import agreement
 from lang_tools.lexicon.ingestion.sense_review import apply_batch
+from lang_tools.lexicon.ingestion.sense_review import build_sole_meaning_worklist
 from lang_tools.lexicon.ingestion.sense_review import build_worklist
 from lang_tools.lexicon.ingestion.sense_review import drop_sense
 from lang_tools.lexicon.ingestion.sense_review import find_concepts
@@ -70,13 +74,21 @@ def _out(text: str) -> None:
     sys.stdout.write(text + "\n")
 
 
-def _worklist(data_fol: Path, language: str, size: int) -> None:
+def _worklist(data_fol: Path, args: argparse.Namespace) -> int:
     """Rebuild one language's part of the worklist, keeping the others."""
+    language: str = args.language
+    if args.sole_meaning and language != LANGUAGE:
+        _out(f"NOT WRITTEN: --sole-meaning is only for {LANGUAGE}")
+        return 1
     skip = [gold.lemma_id for gold in load_gold(data_fol)]
-    items = build_worklist(get_store(), language, size=size, skip=skip)
+    if args.sole_meaning:
+        items = build_sole_meaning_worklist(get_store(), skip=skip)
+    else:
+        items = build_worklist(get_store(), language, size=args.size, skip=skip)
     kept = [item for item in load_worklist(data_fol) if item.language != language]
     path = write_jsonl([*kept, *items], curated_path(data_fol, WORKLIST_FILE))
     _out(f"{len(items)} {language} item(s) -> {path}")
+    return 0
 
 
 def _worklist_removed(data_fol: Path, language: str) -> None:
@@ -143,12 +155,21 @@ def _correct(data_fol: Path, args: argparse.Namespace) -> None:
         _out(row.model_dump_json())
 
 
-def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="sense_review_cli")
-    sub = parser.add_subparsers(dest="command", required=True)
+def _worklist_parser(sub: argparse._SubParsersAction) -> None:
     worklist = sub.add_parser("worklist", help="rebuild a language's worklist")
     worklist.add_argument("--language", required=True)
     worklist.add_argument("--size", type=int, default=DEFAULT_WORKLIST_SIZE)
+    worklist.add_argument(
+        "--sole-meaning",
+        action="store_true",
+        help="the pt cards whose meaning has one pt word, by level (ignores --size)",
+    )
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="sense_review_cli")
+    sub = parser.add_subparsers(dest="command", required=True)
+    _worklist_parser(sub)
     removed = sub.add_parser(
         "worklist-removed", help="append the lemmas a review removed"
     )
@@ -264,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     guide = params.paths.root_fol / GUIDE
     match args.command:
         case "worklist":
-            _worklist(data_fol, args.language, args.size)
+            return _worklist(data_fol, args)
         case "worklist-removed":
             _worklist_removed(data_fol, args.language)
         case "concepts":

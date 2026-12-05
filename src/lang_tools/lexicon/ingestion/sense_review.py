@@ -13,8 +13,10 @@ sense, drops the wrong links, or adds the meaning the corpus does not link (pt
 Worklist:
     `build_worklist` takes the most frequent single-word cards of a language,
     in the cards' own frequency order, leaving the gold lemmas out;
-    `removed_lemmas` lists the lemmas a review removed, which are served with
-    the links it dropped.
+    `build_sole_meaning_worklist` takes the pt drill cards whose meaning has no
+    other pt word, by level and then frequency, the cards no meaning review
+    reads; `removed_lemmas` lists the lemmas a review removed, which are served
+    with the links it dropped.
 
 Batches:
     `serve_batch` reserves the next unreviewed lemmas and mixes in a few hidden
@@ -84,6 +86,10 @@ from lang_tools.lexicon.ingestion.form_review import MEMBER_FORM_DROPS_FILE
 from lang_tools.lexicon.ingestion.form_review import FormDrop
 from lang_tools.lexicon.ingestion.form_review import load_form_drops
 from lang_tools.lexicon.ingestion.lookalikes import REVIEW_MODEL
+from lang_tools.lexicon.ingestion.meaning_review import LANGUAGE
+from lang_tools.lexicon.ingestion.meaning_review import by_concept
+from lang_tools.lexicon.ingestion.meaning_review import drill_cards
+from lang_tools.lexicon.ingestion.meaning_review import level_rank
 from lang_tools.lexicon.ingestion.review_batches import LabelError
 from lang_tools.lexicon.ingestion.review_batches import append_rows
 from lang_tools.lexicon.ingestion.review_batches import guide_sha
@@ -408,6 +414,51 @@ def build_worklist(
                 )
             )
     return items
+
+
+def build_sole_meaning_worklist(
+    store: LexiconStore, *, skip: Sequence[str] = ()
+) -> list[SenseWorkItem]:
+    """Return the pt drill cards whose meaning has one pt word, ranked from 0.
+
+    A meaning with two pt words or more is read by the meaning review, which
+    asks which words belong to it; a card alone in its meaning is read here, with
+    its other senses in view. The order is the card's level (upper levels first,
+    see `meaning_review.LEVEL_ORDER`), then its frequency, most frequent first.
+
+    Args:
+        store: The lexicon store.
+        skip: Lemma ids to leave out (the gold lemmas, already labelled).
+
+    Returns:
+        The worklist, of pt items.
+    """
+    groups = by_concept(drill_cards(store))
+    skipped = set(skip)
+    sole = [
+        card
+        for group in groups.values()
+        for card in group
+        if not card.translations[LANGUAGE] and card.lemma.id not in skipped
+    ]
+    sole.sort(
+        key=lambda card: (
+            level_rank(card.cefr_level),
+            -(card.sense_frequency or 0.0),
+            card.lemma.id,
+        )
+    )
+    lg.info("Sole-meaning worklist: {} of {} card meaning(s)", len(sole), len(groups))
+    return [
+        SenseWorkItem(
+            rank=rank,
+            lemma_id=card.lemma.id,
+            lemma_text=card.lemma.text,
+            language=LANGUAGE,
+            sense_frequency=card.sense_frequency,
+        )
+        for rank, card in enumerate(sole)
+    ]
 
 
 def load_worklist(data_fol: Path) -> list[SenseWorkItem]:

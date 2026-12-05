@@ -15,6 +15,14 @@ The tooling is `lang_tools.lexicon.ingestion.sense_review` (worklist, batches, v
 command line `sense_review_cli`; the agent workflow is the `sense-review` skill under
 `.claude/skills/`.
 
+The worklist is a language's most frequent single-word cards in frequency order
+(`worklist --language pt`).
+For pt, `worklist --sole-meaning` instead holds the drill cards whose meaning has no other pt word,
+the cards the meaning review does not read, ordered by level (C1, C2, B2, B1, A2, A1, then no
+level) and, within a level, by frequency, most frequent first.
+It replaces the pt part of the worklist and keeps the other languages;
+a lemma already reviewed stays reviewed, and `serve` skips it.
+
 ## What to decide
 
 Each item is one word with every sense the corpus links it to, numbered in the card's pick order:
