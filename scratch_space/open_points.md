@@ -173,3 +173,12 @@ Found in `24_partial_false_friend_meanings/05_rebuild.md`.
 The edge's note says it *bruto* means ugly; it mainly means brute or rough, and "ugly" is
 *brutto*. Reported by the shared-meaning review batch `p0006`; a fix is a corrected row in
 `data/curated/lookalikes.jsonl`.
+
+## pt *côco* in the pre-1971 spelling
+
+The coconut meanings are linked only to *côco*, the spelling before the 1971 reform; the
+corpus has no *coco* lemma, so the card shows the old spelling (C1).
+Unlike *pêlo* / *pelo*, there is no homograph to protect (*cocô* "droppings" is its own lemma).
+A fix is a respelling in the build's spelling stage, or a sense addition for *coco* and a drop
+of *côco*; other pre-1971 circumflexes may be in the same state.
+Found by the card-sense review batch s0015 in `25_card_meaning_review`.
