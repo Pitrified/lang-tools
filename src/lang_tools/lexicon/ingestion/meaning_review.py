@@ -17,9 +17,10 @@ Worklists:
     form note and a sense frequency of `MIN_ZIPF` or more. `build_member_worklist`
     lists their meanings with two pt words or more; `build_lead_worklist` the
     meanings whose first en translation is an -ing form of an en verb, with
-    another en word to pick instead. Both are ordered by concept key, a hash, so
-    the first batches are a fair sample, and stored under the work folder, which
-    is not committed.
+    another en word to pick instead. The member worklist is ordered by `LEVEL_ORDER`
+    (a meaning's level is the lowest level of its cards), then by concept key, a
+    hash, so a level's batches are a fair sample; the lead worklist by concept
+    key alone. Both are stored under the work folder, which is not committed.
 
 Batches:
     A batch id starts with `MEMBER_PREFIX` (meanings) or `LEAD_PREFIX` (leads).
@@ -57,6 +58,7 @@ from loguru import logger as lg
 from pydantic import BaseModel
 from pydantic import Field
 
+from lang_tools.lexicon.card import CEFR_LEVELS
 from lang_tools.lexicon.concept_id import concept_key
 from lang_tools.lexicon.ingestion.form_review import MEMBER_FORM_DROPS_FILE
 from lang_tools.lexicon.ingestion.form_review import FormDrop
@@ -99,6 +101,10 @@ LANGUAGE = "pt"
 LEAD_LANGUAGE = "en"
 #: The card floor: the lowest sense frequency of a card a drill draws.
 MIN_ZIPF = 2.0
+
+#: The CEFR bands in worklist order: the upper levels first, then down to A1.
+#: A card or meaning with no level goes after them all.
+LEVEL_ORDER: tuple[str, ...] = ("C1", "C2", "B2", "B1", "A2", "A1")
 #: The ordered worklists, under the data folder (rebuilt from the corpus).
 MEMBER_WORKLIST_FILE = "work/meaning_review_members.jsonl"
 LEAD_WORKLIST_FILE = "work/meaning_review_leads.jsonl"
@@ -301,17 +307,28 @@ def drill_cards(store: LexiconStore) -> list[LemmaCard]:
     return cards
 
 
-def _by_concept(cards: Sequence[LemmaCard]) -> dict[str, list[LemmaCard]]:
+def by_concept(cards: Sequence[LemmaCard]) -> dict[str, list[LemmaCard]]:
+    """Group cards by the concept id of their meaning."""
     out: dict[str, list[LemmaCard]] = {}
     for card in cards:
         out.setdefault(card.concept_id or "", []).append(card)
     return out
 
 
+def level_rank(level: str | None) -> int:
+    """Return a CEFR level's place in `LEVEL_ORDER` (after the last when unknown)."""
+    return LEVEL_ORDER.index(level) if level in LEVEL_ORDER else len(LEVEL_ORDER)
+
+
+def meaning_level(cards: Sequence[LemmaCard]) -> str | None:
+    """Return the lowest CEFR level among a meaning's cards (None when none has one)."""
+    levels = [card.cefr_level for card in cards if card.cefr_level in CEFR_LEVELS]
+    return min(levels, key=CEFR_LEVELS.index) if levels else None
+
+
 def _worklist(
-    groups: dict[str, list[LemmaCard]], concept_ids: Collection[str]
+    groups: dict[str, list[LemmaCard]], ordered: Sequence[str]
 ) -> list[MeaningWorkItem]:
-    ordered = sorted(concept_ids, key=concept_key)
     return [
         MeaningWorkItem(
             rank=rank,
@@ -329,13 +346,18 @@ def build_member_worklist(cards: Sequence[LemmaCard]) -> list[MeaningWorkItem]:
         cards: The drill cards, from `drill_cards`.
 
     Returns:
-        The worklist, ranked from 0 by concept key.
+        The worklist, ranked from 0 by the meaning's level in `LEVEL_ORDER`
+        (the lowest level of its cards), then by concept key.
     """
-    groups = _by_concept(cards)
+    groups = by_concept(cards)
     # A card's pt translations are the meaning's other pt words.
     picked = [cid for cid, group in groups.items() if group[0].translations[LANGUAGE]]
     lg.info("Meaning worklist: {} of {} card meaning(s)", len(picked), len(groups))
-    return _worklist(groups, picked)
+
+    def order(cid: str) -> tuple[int, str]:
+        return level_rank(meaning_level(groups[cid])), concept_key(cid)
+
+    return _worklist(groups, sorted(picked, key=order))
 
 
 def is_verb_form(text: str, verbs: Collection[str]) -> bool:
@@ -371,14 +393,14 @@ def build_lead_worklist(
         for lemma in store.get_lemmas_by_language(LEAD_LANGUAGE)
         if lemma.part_of_speech == "verb"
     }
-    groups = _by_concept(cards)
+    groups = by_concept(cards)
     picked = []
     for cid, group in groups.items():
         words = group[0].translations[LEAD_LANGUAGE]
         if len(words) > 1 and is_verb_form(words[0], verbs):
             picked.append(cid)
     lg.info("Lead worklist: {} of {} card meaning(s)", len(picked), len(groups))
-    return _worklist(groups, picked)
+    return _worklist(groups, sorted(picked, key=concept_key))
 
 
 def _worklist_file(prefix: str) -> str:

@@ -14,6 +14,11 @@ The tooling is `lang_tools.lexicon.ingestion.meaning_review` (worklists, batches
 and its command line `meaning_review_cli`; the agent workflow is the `meaning-review` skill
 under `.claude/skills/`.
 
+The meaning worklist holds the meanings with two pt words or more that a drill card belongs to.
+It goes by level, C1, C2, B2, B1, A2, A1 (a meaning's level is the lowest level of its cards),
+then by concept key within a level; a meaning already reviewed stays reviewed when it is rebuilt.
+The lead worklist goes by concept key alone.
+
 There are two kinds of batch: meaning batches (ids `w0001`, `w0002`, ...) label each pt word of
 a meaning, lead batches (ids `l0001`, ...) the first en word of a meaning.
 

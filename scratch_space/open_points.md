@@ -117,28 +117,6 @@ else (*perversão* / *perversità*); some are gaps (*época* / *epoca*, *operar*
 The fix is a review that adds the real gaps through `sense_additions.jsonl`, with its own
 rulebook. Left out of `22_meaning_members`, which only removes and reorders words.
 
-## Card meanings with one pt word
-
-The meaning review of `22_meaning_members` reads the card meanings with two pt words or more
-(7,743), where a wrong word is one word of a list. The other 7,512 card meanings have one pt
-word, the card itself, so a wrong word there is a wrong card: pt *escotilha* (a ship's hatch)
-is the only pt word of "the production of young from an egg" (en *hatching*, *hatch*), found
-by that folder's lead smoke batch. The card-sense review asks whether a card's meaning is
-right with the card's other senses in view, and has covered the most frequent cards; the rest
-of the 7,512 have had no review. The fix is that review's drops and pins, extended down the
-card list.
-
-## Unreviewed card meanings
-
-`22_meaning_members` reviewed the pt words of 1,705 of the 7,743 card meanings with two pt
-words or more (the first by concept key, a fair sample), and stopped there on cost: about 2.2
-session points per batch of 100 meanings, so the other 6,038 would take about 61 batches,
-135 session and 19 weekly points. In the reviewed set about 2 in 100 words were dropped (a
-word naming something else, a definition, a misspelled or pre-1990 duplicate) and 1 in 100
-became a form of another word (*canais* of *canal*). The harness is ready: `meaning_review_cli
-worklist`, then batches from `w0019`, under `docs/guides/meaning_review.md`. A cheaper scope
-is the meanings of A1 to B2 cards only.
-
 ## Translations led by a generic en verb
 
 A card pairs the first en word of its meaning, and a meaning's words are ordered by frequency,
@@ -195,3 +173,23 @@ Found in `24_partial_false_friend_meanings/05_rebuild.md`.
 The edge's note says it *bruto* means ugly; it mainly means brute or rough, and "ugly" is
 *brutto*. Reported by the shared-meaning review batch `p0006`; a fix is a corrected row in
 `data/curated/lookalikes.jsonl`.
+
+## pt *côco* in the pre-1971 spelling
+
+The coconut meanings are linked only to *côco*, the spelling before the 1971 reform; the
+corpus has no *coco* lemma, so the card shows the old spelling (C1).
+Unlike *pêlo* / *pelo*, there is no homograph to protect (*cocô* "droppings" is its own lemma).
+A fix is a respelling in the build's spelling stage, or a sense addition for *coco* and a drop
+of *côco*; other pre-1971 circumflexes may be in the same state.
+Found by the card-sense review batch s0015 in `25_card_meaning_review`.
+
+## Two card-sense rules that reviewers misread
+
+The card-sense gold misses of `25_card_meaning_review` repeat on two items:
+pt *um* (pinned the article "a", the gold wants "one"; the rule on grammatical words says pin
+"one") and pt *homens* (removed with `x` as a "wrong link" plural, where the inflected-form rule
+links it to "man" with a form note).
+The "wrong link" rule names *homens* as a cause of a wrong link, which reads as "drop the word".
+A fix is a rewording in `docs/guides/sense_review.md`, a deliberate rulebook change since its hash
+is on every row. Gold labels write nothing, so the corpus is unaffected.
+Found in `25_card_meaning_review/03_waves.md`.

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from lang_tools.lexicon.concept import Concept
 from lang_tools.lexicon.concept_id import concept_key
 from lang_tools.lexicon.ingestion.best_senses import BEST_SENSES_FILE
 from lang_tools.lexicon.ingestion.best_senses import BestSense
@@ -27,6 +28,7 @@ from lang_tools.lexicon.ingestion.sense_review import SenseReviewLogRow
 from lang_tools.lexicon.ingestion.sense_review import add_sense
 from lang_tools.lexicon.ingestion.sense_review import agreement
 from lang_tools.lexicon.ingestion.sense_review import apply_batch
+from lang_tools.lexicon.ingestion.sense_review import build_sole_meaning_worklist
 from lang_tools.lexicon.ingestion.sense_review import build_worklist
 from lang_tools.lexicon.ingestion.sense_review import drop_sense
 from lang_tools.lexicon.ingestion.sense_review import find_concepts
@@ -41,11 +43,13 @@ from lang_tools.lexicon.ingestion.sense_review import restore_drops
 from lang_tools.lexicon.ingestion.sense_review import review_status
 from lang_tools.lexicon.ingestion.sense_review import serve_batch
 from lang_tools.lexicon.ingestion.sources.omw import SynsetEntry
+from lang_tools.lexicon.lemma import Lemma
 from lang_tools.lexicon.lemma_id import lemma_id
 from lang_tools.lexicon.lemma_store import LexiconStore
 from lang_tools.lexicon.maintenance import curated_path
 from lang_tools.lexicon.maintenance import read_jsonl
 from lang_tools.lexicon.maintenance import write_jsonl
+from lang_tools.lexicon.sense import Sense
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -84,6 +88,64 @@ def _be_key(store: LexiconStore) -> str:
     assert card is not None
     assert card.concept_id is not None
     return concept_key(card.concept_id)
+
+
+def _sole_store() -> tuple[LexiconStore, dict[str, str]]:
+    """Return a store of pt words (text: level, frequency, meaning) and their ids."""
+    spec = {
+        "alfa": ("C2", 5.0, "1"),
+        "beta": ("C1", 3.0, "2"),
+        "gama": ("C1", 4.5, "3"),
+        "delta": ("C1", 4.5, "4"),  # ties gama on level and frequency: id decides
+        "eps": ("A1", 6.0, "5"),
+        "zeta": (None, 6.0, "6"),
+        "eta": ("B2", 4.0, "7"),
+        "teta": ("B2", 4.2, "7"),  # shares a meaning with eta: not alone
+        "iota": ("C1", 1.5, "8"),  # below the card floor: not a drill card
+    }
+    lemmas = {text: Lemma(text=text, language="pt") for text in spec}
+    concepts = {
+        key: Concept(id=f"c__m{key}__{key:0>12}", definitions={"en": f"meaning {key}"})
+        for key in {key for _, _, key in spec.values()}
+    }
+    senses = [
+        Sense(
+            lemma_id=lemmas[text].id,
+            concept_id=concepts[key].id,
+            sense_frequency=zipf,
+            token_frequency=zipf,
+            cefr_level=level,
+        )
+        for text, (level, zipf, key) in spec.items()
+    ]
+    store = LexiconStore.from_models(
+        lemmas=list(lemmas.values()),
+        concepts=list(concepts.values()),
+        senses=senses,
+        lookalikes=[],
+        concept_relations=[],
+        sense_relations=[],
+    )
+    return store, {text: lemma.id for text, lemma in lemmas.items()}
+
+
+def test_sole_meaning_worklist_goes_by_level_then_frequency() -> None:
+    store, ids = _sole_store()
+    worklist = build_sole_meaning_worklist(store)
+    texts = [item.lemma_text for item in worklist]
+    tied = sorted(["gama", "delta"], key=lambda text: ids[text])
+    # C1 first (frequent before rare), then C2, A1, and the card with no level
+    # last; eta and teta share a meaning, so neither is listed.
+    assert texts == [*tied, "beta", "alfa", "eps", "zeta"]
+    assert [item.rank for item in worklist] == list(range(len(worklist)))
+    assert {item.language for item in worklist} == {"pt"}
+    assert worklist[0].sense_frequency == pytest.approx(4.5)
+
+
+def test_sole_meaning_worklist_skips_the_gold_lemmas() -> None:
+    store, ids = _sole_store()
+    worklist = build_sole_meaning_worklist(store, skip=[ids["gama"], ids["alfa"]])
+    assert {item.lemma_text for item in worklist} == {"beta", "delta", "eps", "zeta"}
 
 
 def test_labels_parse_every_action() -> None:
