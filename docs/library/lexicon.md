@@ -6,6 +6,38 @@ lemmas (tokens) link to language-independent concepts (synsets) through explicit
 sense edges, and relations between entities live in their own decoupled edge
 tables.
 
+## The model at a glance
+
+![Lemmas in pt, en and it link through sense edges to two concepts, bank and bench; the pt word banco has two senses, one pinned as best](data_model.svg)
+
+A word (**lemma**) carries no meaning of its own.
+A meaning (**concept**) is the same in every language and holds one gloss per language (`Concept.definitions`), its examples and its topics.
+A **sense** is the edge that says "this lemma can mean this concept", and it carries the CEFR level, the frequency and the review flags (best, form note, lead).
+Synonyms and translations are not stored: two lemmas share a meaning when their senses point at the same concept.
+Look-alikes (cognates and false friends) are the one relation stored directly between two lemmas.
+Levels and frequencies in the figure are illustrative.
+
+A drill card (`LemmaCard`) is one lemma read through its best sense:
+
+- **Sense**: the one a review pinned (`is_best`), else the most frequent.
+- **Gloss**: the concept's gloss in the query's gloss language (en by default).
+- **Level and frequency**: from the sense, so the bench sense of *banco* has its own level.
+- **Translations**: the other lemmas whose senses point at the same concept, the lead word first, inflected forms left out.
+- **Topics and examples**: from the concept.
+- **Look-alikes**: from the lemma-to-lemma edges, in the languages the learner knows.
+
+Reviews change this graph only through rows under `data/curated/`, which the build re-applies (latest row wins):
+
+| Review                            | What it changes                                         | Effect on the card                           |
+| --------------------------------- | ------------------------------------------------------- | -------------------------------------------- |
+| Meaning review: keep              | nothing; the word stays on the concept                  | stays a translation of that meaning          |
+| Meaning review: form of           | the sense gets a form note (*são* is a form of *ser*)   | shown as a form, never listed as a translation |
+| Meaning review: drop, sense drop  | removes one sense edge                                  | the word can no longer mean that concept     |
+| Sense add                         | adds a sense edge the source lacked                     | a missing meaning appears                    |
+| Pin                               | marks one sense as the lemma's best                     | chooses the card's gloss, level, translations |
+| Lead                              | marks the first word of a language for a concept        | listed first among that language's translations |
+| Look-alike review                 | adds or retracts a lemma-to-lemma edge                  | false-friend or cognate hint on the card     |
+
 ## Persistence vs representation
 
 The models below are the **persisted** shape: thin, id-only records that are the
