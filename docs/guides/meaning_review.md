@@ -109,6 +109,11 @@ card.
 - **Pick the word an English speaker would use to translate the card in this meaning.** *career*
   for *carreira*, *existence* for *existência*, *delivery* for *entrega*, *growth* for
   *crescimento*.
+- **A generic verb yields to the specific one.** The worklist also holds meanings led by *have*,
+  *get*, *make*, *take*, *give*, *go*, *do*, *put*, *set* and other light verbs, which lead a
+  narrow meaning by frequency alone: *experience* for *experimentar*, *perform* for *executar*,
+  *specify* for *especificar*, *establish* for *instituir*.
+  A generic verb that is the normal translation stays: *put* for *pôr*, *get* for *obter*: `k`.
 - **An -ing word that is the normal noun stays.** *building* for *prédio*, *meeting* for
   *encontro*, *training* for *treino*, *feeling* for *sentimento*: `k`.
 - **An -ing adjective that is the right adjective stays.** *annoying* for *irritante*: `k`.

@@ -117,19 +117,6 @@ else (*perversão* / *perversità*); some are gaps (*época* / *epoca*, *operar*
 The fix is a review that adds the real gaps through `sense_additions.jsonl`, with its own
 rulebook. Left out of `22_meaning_members`, which only removes and reorders words.
 
-## Translations led by a generic en verb
-
-A card pairs the first en word of its meaning, and a meaning's words are ordered by frequency,
-so a generic verb that WordNet lists in a narrow meaning leads it: pt *experimentar* ("go
-through mental or physical states") pairs with *have*, not *experience*; *executar* with *do*,
-not *perform*; *especificar* with *set*, not *specify*; *instituir* with *make*, not
-*establish*. On the 0.10.1 build, 77 drill cards lead with one of *have*, *get*, *make*,
-*take*, *give*, *go*, *do*, *put*, *set*, *come*, *run*, *let*, *keep*, *hold*, *turn*,
-*bring*, with another en word behind it; some are right (*pôr* - *put*, *obter* - *get*).
-Same kind as the -ing leads `22_meaning_members` fixed, and the same fix: the meaning
-review's lead batches with these verbs added to `build_lead_worklist`'s test, about one
-batch. Found from lang-tutor's 0.10.1 check (lang-tutor `scratch_space/05_lang_tools_0101`).
-
 ## Plain cognates the look-alike generator misses
 
 The look-alike candidates are found by spelling only, tuned for traps, and many plain cognates
@@ -152,27 +139,26 @@ Found on 2026-11-23 from the user's play at C2.
 ## Look-alikes whose main meaning is a rare sense
 
 The shared-meaning review labelled 15 false-friend pairs `w`: the look-alike's best sense, which
-`LookalikeHint.means` shows, is not what it mainly means (it *terza* as a baseball position, not
-"third"; it *mensa* as a recreation room, not a canteen; en *post* as "publicize with a poster").
-The list is the `w` rows of `data/curated/shared_meaning_log.jsonl`; a fix is a best-sense pin,
-or a sense addition where WordNet lacks the meaning.
-Found in `24_partial_false_friend_meanings/05_rebuild.md`.
+`LookalikeHint.means` shows, is not what it mainly means.
+The false-friend meaning re-check `f9001` (in `26_review_backlog`) pinned the main sense of
+en *post*, it *mensa*, *quinta*, *terza*, *sesta*, kept it *matricola*, and found the main meaning
+missing from WordNet for it *redazione* (newsroom, editorial staff) and *tratto* (a stretch);
+those two need a sense addition.
+Left: it *controllore*, *indiretto*, *persa*, *prestazione*, *sigillo*, *tremendo*, which that
+review never labelled (look-alikes of partial pairs, off its worklist), so its re-check refuses
+them; a fix is a best-sense pin through another path, or widening the worklist.
 
 ## Full false friends that share the main meaning
 
-The same review labelled 24 `full` pairs `s`: the pt word is used for the look-alike's main
-meaning (pt *sorte* "a kind", as in *toda sorte de*; pt *cartão* "cardboard" in Portugal), which
-the look-alike rulebook says a full pair never is.
-Each may be `partial`, or the `s` may be a stretch (pt *divertido* ~ en *diverted*).
-The list is the `s` rows of `full` kind in `data/curated/shared_meaning_log.jsonl`; a fix is a
-look-alike re-check of those pairs.
-Found in `24_partial_false_friend_meanings/05_rebuild.md`.
-
-## A wrong learner note on pt *bruto* / it *bruto*
-
-The edge's note says it *bruto* means ugly; it mainly means brute or rough, and "ugly" is
-*brutto*. Reported by the shared-meaning review batch `p0006`; a fix is a corrected row in
-`data/curated/lookalikes.jsonl`.
+The shared-meaning review labelled 24 `full` pairs `s`: the pt word is used for the look-alike's
+main meaning, which the look-alike rulebook says a full pair never is.
+The look-alike re-check `r0012` (in `26_review_backlog`) re-labelled 14 of them (6 moved to
+partial: *sorte*, *falta*, *confiança*, *cartão*, *outdoor* twice).
+Left: 10 pairs whose latest row is already under the current rulebook hash, which `recheck`
+skips by design: *manta* / *manto*, *cola* / *cola*, *taco* / *tacco*, *reclamar* / *reclaim*,
+*craque* / *crack*, *divertido* / *diverted*, *rumor* / *rumore*, *pasta* / *pasta*,
+*elenco* / *elenco*, *largo* / *large*.
+A fix is a `--force` on `recheck`, or leaving them, since they were judged under the same rules.
 
 ## pt *côco* in the pre-1971 spelling
 
