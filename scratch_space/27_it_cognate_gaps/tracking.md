@@ -52,3 +52,6 @@ Append-only. Newest at the bottom.
   and docs; re-check `m0012` to `m0014` (sonnet high): 22 pins, 23 drops, 11 additions, gold 6/6.
   Main-session fix: pt *cambial* (a noun) had been added to the noun "act of exchanging"; re-linked
   to "bill of exchange" (pinned) and the wrong links retracted.
+- 2026-12-25 : rebuilt after the re-check (sense additions 1,957, 0 stale), gate invariants PASS,
+  cards spot-checked (*sesta* "siesta", *tramar* "plot", *cambial* "bill of exchange");
+  release 0.14.0 (CHANGELOG, version, local tag) for folders 26 and 27.
