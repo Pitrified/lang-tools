@@ -7,6 +7,43 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.14.0] - 2026-12-25
+
+An it cognate is now a translation of its pt card where Italian uses it for the card's meaning:
+of the 1,610 drill cards whose it cognate had no sense on the card's meaning, 931 gained it
+(pt *monte* now lists it *monte*, *atrito* lists *attrito*), labelled under a new rulebook by
+Claude subagents. A small backlog of reviews was cleared alongside: 49 en leads that were a
+generic verb (*experimentar* now pairs with *experience*, not *have*), 278 meanings new to the
+meaning worklist, 14 full false friends re-checked (6 now partial), 5 look-alikes pinned to
+their main sense, and 39 card meanings the cognate review found wrong (*sesta* now "siesta",
+*tramar* "plot").
+
+### Added
+
+- `cognate_gap_review` and `cognate_gap_review_cli` (`worklist`, `serve`, `recheck`, `apply`,
+  `status`, `gold`), the `cognate-gap-review` skill and the rulebook
+  `docs/guides/cognate_gap_review.md`. An `a` label writes a `SenseAddition` for the it word on
+  the card's meaning; rows go to `data/curated/cognate_gap_log.jsonl`.
+- `meaning_review.GENERIC_VERBS`: the lead worklist also takes meanings led by a generic en verb.
+- `sense_review_cli worklist-add` (append listed lemmas to the worklist), `recheck --force`
+  (serve lemmas already done under the current rulebook) and `add --retract` (an `add: false`
+  row that takes back an addition).
+
+### Changed
+
+- `docs/guides/meaning_review.md` (rulebook hash changed): a lead rule for generic verbs.
+- `shared_meaning_review._choice` and `_words_line` are public as `sense_choice` and
+  `words_line`.
+
+### Data
+
+- Senses 575,415 to 576,220 (manual senses 1,138 to 2,078), pt lemmas 61,954 to 61,906,
+  look-alikes 10,232 to 10,215. 516 it words changed their best sense with the added meanings,
+  3 of them false friends, all to an equal or better sense. The committed sample seed is
+  unchanged.
+
+---
+
 ## [0.13.0] - 2026-12-05
 
 Every pt drill card's meaning has now been read by a review. The pt words of the 6,051 card

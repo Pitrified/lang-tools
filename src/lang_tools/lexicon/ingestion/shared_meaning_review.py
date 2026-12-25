@@ -403,7 +403,7 @@ def _pending(data_fol: Path) -> dict[str, list[SharedMeaningBatchItem]]:
     }
 
 
-def _choice(card: LemmaCard, languages: Sequence[str]) -> SenseChoice | None:
+def sense_choice(card: LemmaCard, languages: Sequence[str]) -> SenseChoice | None:
     """Return a card's sense as the reviewer sees it, the card's lemma left out."""
     if card.concept_id is None:
         return None
@@ -448,7 +448,7 @@ def _item(
     target_senses = [
         choice
         for card in store.lemma_sense_cards(target_id, translation_languages=languages)
-        if (choice := _choice(card, languages)) is not None
+        if (choice := sense_choice(card, languages)) is not None
     ]
     known_card = store.lemma_card(
         known_id, translation_languages=[CARD_LANGUAGE, *languages]
@@ -465,7 +465,9 @@ def _item(
         note=edge.explanation_notes.get("en", ""),
         target_senses=target_senses,
         known_meaning=(
-            _choice(known_card, [CARD_LANGUAGE, *languages]) if known_card else None
+            sense_choice(known_card, [CARD_LANGUAGE, *languages])
+            if known_card
+            else None
         ),
     )
 
@@ -579,7 +581,7 @@ def recheck_batch(
         return items
 
 
-def _words_line(sense: SenseChoice) -> str:
+def words_line(sense: SenseChoice) -> str:
     """Return a sense as ``gloss [language: words | ...]``."""
     words = " | ".join(
         f"{language}: {', '.join(texts)}" for language, texts in sense.words.items()
@@ -602,10 +604,8 @@ def render_batch(items: Sequence[SharedMeaningBatchItem]) -> str:
             lines.append(f"{label}(no sense)")
         for k, sense in enumerate(item.target_senses, start=1):
             lead = label if k == 1 else " " * len(label)
-            lines.append(f"{lead}{k} {_words_line(sense)}")
-        meaning = (
-            _words_line(item.known_meaning) if item.known_meaning else "(no sense)"
-        )
+            lines.append(f"{lead}{k} {words_line(sense)}")
+        meaning = words_line(item.known_meaning) if item.known_meaning else "(no sense)"
         lines.append(
             f"  {item.known_language} {item.known_text} mainly means: {meaning}"
         )

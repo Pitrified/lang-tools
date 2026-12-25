@@ -547,11 +547,12 @@ cause. `maintenance` holds the shared pieces (`ReviewStatus`, `write_jsonl` /
 | `best_senses.jsonl` | card-sense review; false-friend meaning review | the reviewing agent, under a rulebook | `apply_best_senses` |
 | `lead_translations.jsonl` | meaning review (lead batches) | the reviewing agent, under a rulebook | `apply_lead_translations` |
 | `shared_meaning_log.jsonl` | shared-meaning review | the reviewing agent, under a rulebook | `apply_shared_meanings` |
-| `sense_additions.jsonl` | card-sense review; meaning review (forms) | the reviewing agent, under a rulebook | `apply_sense_additions` |
+| `sense_additions.jsonl` | card-sense review; meaning review (forms); cognate-gap review | the reviewing agent, under a rulebook | `apply_sense_additions` |
 | `commonness_buckets.jsonl` | unranked-word review | the reviewing agent, under a rulebook | `unranked_review.with_bucket_zipf` |
 | `unranked_review_log.jsonl` | unranked-word review | the reviewing agent, under a rulebook | log only |
 | `meaning_review_log.jsonl` | meaning review | the reviewing agent, under a rulebook | log only |
 | `false_friend_meaning_log.jsonl` | false-friend meaning review | the reviewing agent, under a rulebook | log only |
+| `cognate_gap_log.jsonl` | cognate-gap review | the reviewing agent, under a rulebook | log only (its `a` rows are also sense additions) |
 | `concept_additions.jsonl` | written by hand for a meaning WordNet lacks | human | `apply_concept_additions` |
 
 Each job has a thin notebook under `notebooks/lexicon_maintain/` (`gloss_repair`,
@@ -645,6 +646,14 @@ created and the stale rows (a concept the build lacks, or a word that does not g
 row's `lemma_id`) under `sense_additions`. A closed-class word takes an addition only to a
 curated concept: the hand corrections refuse a link to a WordNet one.
 
+The cognate-gap review (`ingestion.cognate_gap_review`, rulebook
+[Reviewing it cognate gaps](../guides/cognate_gap_review.md)) adds the it cognates a pt card's
+meaning lacks: its worklist is every `cognate` look-alike in it of a drill card, of the card's
+part of speech, with no sense on the card's concept, in level order. An `a` label appends an
+accepted sense addition of the cognate on the card's concept, a `n` only a row of
+`cognate_gap_log.jsonl`, and a later `n` on a pair that had `a` appends the `add: false` row
+that retracts it.
+
 The inflected forms (`ingestion.inflections`) get a lemma by rule rather than by row. The
 sources list base words only, so a frequent pt form such as *anos*, *foi* or *boa* had no
 lemma unless a reviewed sense addition created it. The module generates the forms of each pt
@@ -705,8 +714,10 @@ build as curated inputs. Hidden gold lemmas score the card each label leads to. 
 are in [Reviewing card senses](../guides/sense_review.md).
 
 A lemma already reviewed is served again by `recheck`, which picks listed lemmas whose
-latest `BestSense` row predates the current rulebook; `worklist-removed` first appends the
-lemmas a review removed, which are served with the links it dropped. A second review of the
+latest `BestSense` row predates the current rulebook, or any listed lemma with `--force`, for
+new evidence that a card is wrong; `worklist-removed` first appends the lemmas a review removed,
+which are served with the links it dropped, and `worklist-add` appends listed lemmas the
+worklist never held. A second review of the
 same lemmas (`recheck --shadow`, applied with `--shadow`) writes no curated row, only each
 item's outcome to `sense_review_shadow_log.jsonl`, and `agreement` compares it with the
 first review: how often two reviewers reach the same card, drops and addition under the
@@ -714,8 +725,9 @@ same rules. The method is in [Missing senses](../guides/missing_senses.md).
 
 A wrong verdict is corrected by hand with a later row, since only the latest row counts in
 each file: `sense_review_cli restore` writes a `drop: false` row that brings a dropped sense
-back, with its lemma, `pin` pins another sense, `add` links and pins a missing meaning, and
-`drop` drops a wrong link met outside a batch.
+back, with its lemma, `pin` pins another sense, `add` links and pins a missing meaning
+(`add --retract` takes back an addition, since an addition wins over a drop), and `drop` drops
+a wrong link met outside a batch.
 
 ## Ingestion
 

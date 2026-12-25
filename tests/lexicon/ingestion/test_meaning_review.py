@@ -141,6 +141,26 @@ def test_worklists_pick_the_meanings() -> None:
     assert [item.concept_id for item in leads] == [C_CAREER]
 
 
+def test_lead_worklist_picks_a_generic_verb_lead() -> None:
+    cid = "c__undergo__0055eeff0011"
+    experimentar = Lemma(text="experimentar", language="pt", part_of_speech="verb")
+    have = Lemma(text="have", language="en", part_of_speech="verb")
+    experience = Lemma(text="experience", language="en", part_of_speech="verb")
+    store = LexiconStore.from_models(
+        lemmas=[experimentar, have, experience],
+        concepts=[Concept(id=cid, definitions={"en": "go through mental states"})],
+        senses=[
+            Sense(lemma_id=lemma.id, concept_id=cid, sense_frequency=zipf)
+            for lemma, zipf in [(experimentar, 4.0), (have, 6.0), (experience, 4.5)]
+        ],
+        lookalikes=[],
+        concept_relations=[],
+        sense_relations=[],
+    )
+    leads = build_lead_worklist(store, drill_cards(store))
+    assert [item.concept_id for item in leads] == [cid]
+
+
 def _leveled_store(meanings: dict[str, list[str | None]]) -> LexiconStore:
     """Return a store of pt words, one concept per hash, each word with its level."""
     lemmas = []

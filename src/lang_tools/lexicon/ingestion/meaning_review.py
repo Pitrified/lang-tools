@@ -101,6 +101,15 @@ LANGUAGE = "pt"
 LEAD_LANGUAGE = "en"
 #: The card floor: the lowest sense frequency of a card a drill draws.
 MIN_ZIPF = 2.0
+#: Generic en verbs that the frequency order puts first in narrow meanings
+#: (*have* for "go through mental or physical states"); a meaning they lead
+#: goes on the lead worklist.
+GENERIC_VERBS = frozenset(
+    {
+        *("have", "get", "make", "take", "give", "go", "do", "put"),
+        *("set", "come", "run", "let", "keep", "hold", "turn", "bring"),
+    }
+)
 
 #: The CEFR bands in worklist order: the upper levels first, then down to A1.
 #: A card or meaning with no level goes after them all.
@@ -379,7 +388,10 @@ def is_verb_form(text: str, verbs: Collection[str]) -> bool:
 def build_lead_worklist(
     store: LexiconStore, cards: Sequence[LemmaCard]
 ) -> list[MeaningWorkItem]:
-    """Return the cards' meanings led by an en -ing verb form, with an alternative.
+    """Return the cards' meanings with an alternative to a doubtful en lead.
+
+    A lead is doubtful when it is an en -ing verb form or one of
+    `GENERIC_VERBS`.
 
     Args:
         store: The lexicon store, for the en verbs.
@@ -397,7 +409,8 @@ def build_lead_worklist(
     picked = []
     for cid, group in groups.items():
         words = group[0].translations[LEAD_LANGUAGE]
-        if len(words) > 1 and is_verb_form(words[0], verbs):
+        doubtful = words[0] in GENERIC_VERBS or is_verb_form(words[0], verbs)
+        if len(words) > 1 and doubtful:
             picked.append(cid)
     lg.info("Lead worklist: {} of {} card meaning(s)", len(picked), len(groups))
     return _worklist(groups, sorted(picked, key=concept_key))

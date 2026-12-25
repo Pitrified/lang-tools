@@ -64,6 +64,8 @@ A session that runs many batches keeps its own context small by handing each bat
   file, and serve them with `CLI recheck --batch m0001 --keys keys.txt`; successive ids walk the
   list. Rebuild the corpus first: a batch shows the built corpus, and curated rows only take
   effect at build. `CLI worklist-removed --language pt` first appends the words an earlier review removed.
+  A re-check skips lemmas already done under the current rulebook; add `--force` to serve them
+  anyway, when another review has found evidence that their card is wrong.
 - A second review, to measure agreement: `CLI recheck --batch n0001 --keys keys.txt --shadow`,
   handed to a different subagent that never sees the first labels, applied with `--shadow` (it
   writes no curated row); then `CLI agreement --first m0001 ... --second n0001 ...`.

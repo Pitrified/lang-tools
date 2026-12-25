@@ -104,31 +104,25 @@ The fix: point each at the doc whose topic it is, or drop it, file by file; and 
 check the "phase N" form so new ones are caught.
 Found in `18_licensing/02_license_files.md`, parked by `18_licensing/00_start.md` Q15.
 
-## it cognate missing from the card's meaning
+## Drill cards with no card-sense review
 
-A card lists its look-alikes, and an it cognate of the pt word is often not a word of the
-card's meaning: pt *carreira* lists it *carriera* as a cognate, but the meaning "the
-particular occupation for which you are trained" has only *vocazione*, so *carriera* is never
-offered as a translation. Measured on the 0.9.0 build (2026-11-17): of the 19,599 pt cards
-acerta draws, 2,438 have an it cognate of the same part of speech, and for 1,350 of them the
-cognate has no sense on the card's meaning. Some are right, the cognate meaning something
-else (*perversão* / *perversità*); some are gaps (*época* / *epoca*, *operar* / *operare*,
-*restaurar* / *restaurare*, *maestria* / *maestria*).
-The fix is a review that adds the real gaps through `sense_additions.jsonl`, with its own
-rulebook. Left out of `22_meaning_members`, which only removes and reorders words.
+The card-sense worklist holds the most frequent cards and the cards whose meaning has one pt
+word: 7,678 lemmas. The other drill cards, whose meaning has two pt words or more, had their
+meaning's words reviewed (meaning review) but never whether the card shows the right sense.
+On the rebuild of `27_it_cognate_gaps` (2026-12-25), 11,055 of the 18,628 pt drill cards
+(`meaning_review.drill_cards`) are in that state: A1 246, A2 383, B1 774, B2 1,866, C1 3,489,
+C2 4,297. The cognate-gap review met 40 of them showing a wrong meaning (pt *ponderado* on
+"ponderous", *sesta* on "doze").
+A fix is a card-sense review of them by level, A1 first: `sense_review_cli worklist-add` appends
+lemma ids to the worklist, and `serve` or `recheck` then serves them; about 111 batches.
 
-## Translations led by a generic en verb
+## Bad it lemmas met by the cognate-gap review
 
-A card pairs the first en word of its meaning, and a meaning's words are ordered by frequency,
-so a generic verb that WordNet lists in a narrow meaning leads it: pt *experimentar* ("go
-through mental or physical states") pairs with *have*, not *experience*; *executar* with *do*,
-not *perform*; *especificar* with *set*, not *specify*; *instituir* with *make*, not
-*establish*. On the 0.10.1 build, 77 drill cards lead with one of *have*, *get*, *make*,
-*take*, *give*, *go*, *do*, *put*, *set*, *come*, *run*, *let*, *keep*, *hold*, *turn*,
-*bring*, with another en word behind it; some are right (*pôr* - *put*, *obter* - *get*).
-Same kind as the -ing leads `22_meaning_members` fixed, and the same fix: the meaning
-review's lead batches with these verbs added to `build_lead_worklist`'s test, about one
-batch. Found from lang-tutor's 0.10.1 check (lang-tutor `scratch_space/05_lang_tools_0101`).
+The cognate-gap review of `27_it_cognate_gaps` met it *sufficente* (a misspelling of
+*sufficiente*), it *numeri* (a plural stored as a lemma) and it *alcool* beside *alcol*.
+A fix is a drop through the meaning review's tools, or a check of how many such it lemmas there
+are.
+(The 40 pt card meanings the same review flagged as wrong were re-checked in `m0012` to `m0014`.)
 
 ## Plain cognates the look-alike generator misses
 
@@ -152,27 +146,27 @@ Found on 2026-11-23 from the user's play at C2.
 ## Look-alikes whose main meaning is a rare sense
 
 The shared-meaning review labelled 15 false-friend pairs `w`: the look-alike's best sense, which
-`LookalikeHint.means` shows, is not what it mainly means (it *terza* as a baseball position, not
-"third"; it *mensa* as a recreation room, not a canteen; en *post* as "publicize with a poster").
-The list is the `w` rows of `data/curated/shared_meaning_log.jsonl`; a fix is a best-sense pin,
-or a sense addition where WordNet lacks the meaning.
-Found in `24_partial_false_friend_meanings/05_rebuild.md`.
+`LookalikeHint.means` shows, is not what it mainly means.
+The false-friend meaning re-check `f9001` (in `26_review_backlog`) pinned the main sense of
+en *post*, it *mensa*, *quinta*, *terza*, *sesta*, kept it *matricola*, and found the main meaning
+missing from WordNet for it *redazione* (newsroom, editorial staff) and *tratto* (a stretch);
+those two need a sense addition.
+Left: it *controllore*, *persa*, *prestazione*, *sigillo*, *tremendo*, which that
+review never labelled (look-alikes of partial pairs, off its worklist), so its re-check refuses
+them; a fix is a best-sense pin through another path, or widening the worklist.
+it *indiretto* moved to "indirect" on its own, when the cognate-gap review gave it that sense.
 
 ## Full false friends that share the main meaning
 
-The same review labelled 24 `full` pairs `s`: the pt word is used for the look-alike's main
-meaning (pt *sorte* "a kind", as in *toda sorte de*; pt *cartão* "cardboard" in Portugal), which
-the look-alike rulebook says a full pair never is.
-Each may be `partial`, or the `s` may be a stretch (pt *divertido* ~ en *diverted*).
-The list is the `s` rows of `full` kind in `data/curated/shared_meaning_log.jsonl`; a fix is a
-look-alike re-check of those pairs.
-Found in `24_partial_false_friend_meanings/05_rebuild.md`.
-
-## A wrong learner note on pt *bruto* / it *bruto*
-
-The edge's note says it *bruto* means ugly; it mainly means brute or rough, and "ugly" is
-*brutto*. Reported by the shared-meaning review batch `p0006`; a fix is a corrected row in
-`data/curated/lookalikes.jsonl`.
+The shared-meaning review labelled 24 `full` pairs `s`: the pt word is used for the look-alike's
+main meaning, which the look-alike rulebook says a full pair never is.
+The look-alike re-check `r0012` (in `26_review_backlog`) re-labelled 14 of them (6 moved to
+partial: *sorte*, *falta*, *confiança*, *cartão*, *outdoor* twice).
+Left: 10 pairs whose latest row is already under the current rulebook hash, which `recheck`
+skips by design: *manta* / *manto*, *cola* / *cola*, *taco* / *tacco*, *reclamar* / *reclaim*,
+*craque* / *crack*, *divertido* / *diverted*, *rumor* / *rumore*, *pasta* / *pasta*,
+*elenco* / *elenco*, *largo* / *large*.
+A fix is a `--force` on `recheck`, or leaving them, since they were judged under the same rules.
 
 ## pt *côco* in the pre-1971 spelling
 

@@ -4,6 +4,7 @@ Usage, with ``CLI=lang_tools.lexicon.ingestion.sense_review_cli``::
 
     uv run python -m $CLI worklist --language pt [--sole-meaning]
     uv run python -m $CLI worklist-removed --language pt
+    uv run python -m $CLI worklist-add --language pt --keys keys.txt
     uv run python -m $CLI import-gold
     uv run python -m $CLI serve --batch s0001
     uv run python -m $CLI recheck --batch m0001 --keys keys.txt [--shadow]
@@ -24,7 +25,9 @@ per line), and with ``--shadow`` as a second review that writes no curated row.
 ``apply`` validates the label file and records it, or prints every problem and
 exits 1 without writing anything. ``agreement`` compares a first review with a
 second one. ``worklist-removed`` appends the lemmas a review removed to the
-worklist. ``concepts`` looks up the concept keys an English word names.
+worklist, ``worklist-add`` the listed lemmas (one lemma id per line), so a
+``recheck`` can serve cards the worklist never held. ``concepts`` looks up the
+concept keys an English word names.
 ``restore``, ``pin``, ``add`` and ``drop`` are the hand corrections: a later
 row that retracts a drop, pins another sense, adds a link and pins it, or drops
 a wrong link.
@@ -91,22 +94,46 @@ def _worklist(data_fol: Path, args: argparse.Namespace) -> int:
     return 0
 
 
-def _worklist_removed(data_fol: Path, language: str) -> None:
-    """Append the lemmas a review removed to the worklist, after its last rank."""
+def _append_to_worklist(
+    data_fol: Path, language: str, lemmas: list[tuple[str, str]], what: str
+) -> None:
+    """Append ``(lemma_id, text)`` pairs not yet listed, after the last rank."""
     items = load_worklist(data_fol)
     listed = {item.lemma_id for item in items}
-    removed = [
-        (lid, text)
-        for lid, text in removed_lemmas(data_fol, get_store(), language)
-        if lid not in listed
-    ]
+    new = [(lid, text) for lid, text in lemmas if lid not in listed]
     rank = max((item.rank for item in items), default=-1) + 1
     added = [
         SenseWorkItem(rank=rank + i, lemma_id=lid, lemma_text=text, language=language)
-        for i, (lid, text) in enumerate(removed)
+        for i, (lid, text) in enumerate(new)
     ]
     path = write_jsonl([*items, *added], curated_path(data_fol, WORKLIST_FILE))
-    _out(f"{len(added)} removed {language} lemma(s) appended -> {path}")
+    _out(f"{len(added)} {what} {language} lemma(s) appended -> {path}")
+
+
+def _worklist_removed(data_fol: Path, language: str) -> None:
+    """Append the lemmas a review removed to the worklist, after its last rank."""
+    removed = removed_lemmas(data_fol, get_store(), language)
+    _append_to_worklist(data_fol, language, removed, "removed")
+
+
+def _worklist_append(data_fol: Path, args: argparse.Namespace) -> None:
+    """Run ``worklist-removed`` or ``worklist-add``."""
+    if args.command == "worklist-add":
+        _worklist_add(data_fol, args.language, args.keys)
+    else:
+        _worklist_removed(data_fol, args.language)
+
+
+def _worklist_add(data_fol: Path, language: str, keys: Path) -> None:
+    """Append listed lemmas (one lemma id per line) of the corpus to the worklist."""
+    store = get_store()
+    lemmas = [store.get_lemma_by_id(lid) for lid in keys.read_text().split()]
+    found = [
+        (lemma.id, lemma.text)
+        for lemma in lemmas
+        if lemma is not None and lemma.language == language
+    ]
+    _append_to_worklist(data_fol, language, found, "listed")
 
 
 def _concepts(word: str, language: str) -> None:
@@ -137,6 +164,7 @@ def _correct(data_fol: Path, args: argparse.Namespace) -> None:
             args.key,
             reason=args.reason,
             form_note=args.form_note,
+            retract=args.retract,
         )
     elif args.command == "drop":
         rows = [
@@ -164,16 +192,19 @@ def _worklist_parser(sub: argparse._SubParsersAction) -> None:
         action="store_true",
         help="the pt cards whose meaning has one pt word, by level (ignores --size)",
     )
+    removed = sub.add_parser(
+        "worklist-removed", help="append the lemmas a review removed"
+    )
+    removed.add_argument("--language", required=True)
+    listed = sub.add_parser("worklist-add", help="append listed lemmas to the worklist")
+    listed.add_argument("--language", required=True)
+    listed.add_argument("--keys", type=Path, required=True)
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sense_review_cli")
     sub = parser.add_subparsers(dest="command", required=True)
     _worklist_parser(sub)
-    removed = sub.add_parser(
-        "worklist-removed", help="append the lemmas a review removed"
-    )
-    removed.add_argument("--language", required=True)
     sub.add_parser("import-gold", help="record the gold lemmas as reviewed rows")
     serve = sub.add_parser("serve", help="reserve and print the next batch")
     serve.add_argument("--batch", required=True)
@@ -186,6 +217,11 @@ def _parser() -> argparse.ArgumentParser:
     recheck.add_argument("--size", type=int, default=DEFAULT_BATCH_SIZE)
     recheck.add_argument("--gold", type=int, default=DEFAULT_GOLD_PER_BATCH)
     recheck.add_argument("--shadow", action="store_true")
+    recheck.add_argument(
+        "--force",
+        action="store_true",
+        help="also serve lemmas already done under the current guide",
+    )
     apply = sub.add_parser("apply", help="validate and record a batch's labels")
     apply.add_argument("--batch", required=True)
     apply.add_argument("--labels", type=Path, required=True)
@@ -212,6 +248,7 @@ def _parser() -> argparse.ArgumentParser:
     add.add_argument("--key", required=True)
     add.add_argument("--reason", required=True)
     add.add_argument("--form-note", default="")
+    add.add_argument("--retract", action="store_true", help="take back an addition")
     drop = sub.add_parser("drop", help="drop one of a lemma's senses")
     drop.add_argument("--language", required=True)
     drop.add_argument("--word", required=True)
@@ -241,6 +278,7 @@ def _serve(data_fol: Path, guide: Path, args: argparse.Namespace) -> None:
             size=args.size,
             gold_per_batch=args.gold,
             shadow=args.shadow,
+            force=args.force,
         )
     _out(render_batch(items) if items else "nothing left to serve")
 
@@ -286,8 +324,8 @@ def main(argv: list[str] | None = None) -> int:
     match args.command:
         case "worklist":
             return _worklist(data_fol, args)
-        case "worklist-removed":
-            _worklist_removed(data_fol, args.language)
+        case "worklist-removed" | "worklist-add":
+            _worklist_append(data_fol, args)
         case "concepts":
             _concepts(args.word, args.language)
         case "import-gold":
