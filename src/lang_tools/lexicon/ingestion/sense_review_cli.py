@@ -29,8 +29,8 @@ worklist, ``worklist-add`` the listed lemmas (one lemma id per line), so a
 ``recheck`` can serve cards the worklist never held. ``concepts`` looks up the
 concept keys an English word names.
 ``restore``, ``pin``, ``add`` and ``drop`` are the hand corrections: a later
-row that retracts a drop, pins another sense, adds a link and pins it, or drops
-a wrong link.
+row that retracts a drop, pins another sense, adds a link and pins it (only the
+link with ``--no-pin``), or drops a wrong link.
 """
 
 from __future__ import annotations
@@ -165,6 +165,7 @@ def _correct(data_fol: Path, args: argparse.Namespace) -> None:
             reason=args.reason,
             form_note=args.form_note,
             retract=args.retract,
+            pin=not args.no_pin,
         )
     elif args.command == "drop":
         rows = [
@@ -249,6 +250,9 @@ def _parser() -> argparse.ArgumentParser:
     add.add_argument("--reason", required=True)
     add.add_argument("--form-note", default="")
     add.add_argument("--retract", action="store_true", help="take back an addition")
+    add.add_argument(
+        "--no-pin", action="store_true", help="link only; the card stays as it is"
+    )
     drop = sub.add_parser("drop", help="drop one of a lemma's senses")
     drop.add_argument("--language", required=True)
     drop.add_argument("--word", required=True)

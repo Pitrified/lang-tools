@@ -7,6 +7,27 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.17.0] - 2026-12-25
+
+The 90 manual concepts (the modal verbs, the closed-class words and the 24 everyday pt meanings
+added in 0.16.0) now have their it words: pt cards on them list an it translation (*pode*
+*potere*, *eu* *io*, *mas* *ma*, *pichar* *taggare*), and 92 it words that had no lemma have a card
+(*io*, *di*, *il*, *ma*, *tabellina*). Existing it words whose everyday meaning is one of these
+concepts are pinned to it: *potere* and *dovere* read as the modal verbs, *nessuno* as "no person",
+no longer as nouns. The words were named by a Claude subagent and read by the main session.
+
+### Added
+
+- `sense_review_cli add --no-pin` (`add_sense(..., pin=False)`): link a meaning without moving
+  the word's card, for a translation of a word whose everyday meaning is another concept.
+
+### Data
+
+- it lemmas 41,749 to 41,841, senses 576,508 to 576,647; sense additions 2,683 to 2,822 (139 it
+  links, 100 of them pinned; 0 stale). The committed sample seed is unchanged.
+
+---
+
 ## [0.16.0] - 2026-12-25
 
 The cards that the 0.15.0 review left flagged as unsure got a second look, and 24 everyday pt

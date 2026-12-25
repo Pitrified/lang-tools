@@ -1343,6 +1343,7 @@ def add_sense(
     reason: str,
     form_note: str = "",
     retract: bool = False,
+    pin: bool = True,
 ) -> list[SenseAddition | BestSense]:
     """Link a lemma to a concept and pin it as the card; return the rows written.
 
@@ -1351,6 +1352,8 @@ def add_sense(
     to the new sense in the same build.
     With ``retract``, the row is ``add: false`` instead, which takes back an
     earlier addition of the same link, and no pin is written.
+    With ``pin`` false, the link is written without the pin, so a word whose
+    everyday meaning is another concept keeps its card.
 
     Raises:
         CorrectionError: When the concept does not exist, or the word is a
@@ -1375,11 +1378,11 @@ def add_sense(
         model=CORRECTION_MODEL,
         batch=CORRECTION_BATCH,
     )
-    if retract:
+    if retract or not pin:
         with locked(data_fol, WORK_SUBDIR):
             append_rows(curated_path(data_fol, SENSE_ADDITIONS_FILE), [addition])
         return [addition]
-    pin = BestSense(
+    best = BestSense(
         lemma_id=target,
         concept_key=key,
         lemma_text=word,
@@ -1390,8 +1393,8 @@ def add_sense(
     )
     with locked(data_fol, WORK_SUBDIR):
         append_rows(curated_path(data_fol, SENSE_ADDITIONS_FILE), [addition])
-        append_rows(curated_path(data_fol, BEST_SENSES_FILE), [pin])
-    return [addition, pin]
+        append_rows(curated_path(data_fol, BEST_SENSES_FILE), [best])
+    return [addition, best]
 
 
 def find_concepts(
