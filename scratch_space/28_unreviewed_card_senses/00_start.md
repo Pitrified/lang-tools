@@ -1,5 +1,5 @@
 ---
-status: in progress
+status: done
 priority: 0
 description: |
   Card-sense review of the 11,055 pt drill cards that no review has checked for the meaning

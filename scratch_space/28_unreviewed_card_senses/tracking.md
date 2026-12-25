@@ -12,8 +12,8 @@ Analysis and decisions in [`00_start.md`](00_start.md).
 | #  | Phase             | Plan                                 | Status      |
 | -- | ----------------- | ------------------------------------ | ----------- |
 | 1  | Worklist          | [`01_worklist.md`](01_worklist.md)   | done        |
-| 2  | Batches by level  | [`02_batches.md`](02_batches.md)     | in progress |
-| 3  | Rebuild, release  | [`03_release.md`](03_release.md)     | planned     |
+| 2  | Batches by level  | [`02_batches.md`](02_batches.md)     | done        |
+| 3  | Rebuild, release  | [`03_release.md`](03_release.md)     | done        |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
 
@@ -57,3 +57,8 @@ Append-only. Newest at the bottom.
   *engomar*, *lasciva*, *moroso*, *indubitável* now link their real class. Main-session fixes:
   *escuteiro* given the Boy Scout member, *purista* the noun "a purist". Status 18,769/18,769:
   every drill card has a card-sense review. Leftovers parked in `scratch_space/open_points.md`.
+- 2026-12-25 : phase 3 - rebuilt twice (the second after restoring *idem*'s adverb link and
+  dropping the remaining links of *objectivo*, *actual* and their forms). Sense additions 2,568,
+  0 stale; best senses 18,757 pinned, 7 stale (lemmas the pass removed). Gate invariants PASS;
+  `make check` 643 passed. Cards spot-checked at every level. CHANGELOG 0.15.0, version bump,
+  tag `v0.15.0`. Folder done.
