@@ -16,7 +16,7 @@ Analysis and decisions in [`00_start.md`](00_start.md).
 | -- | ------------ | ------------------------------------ | ----------- |
 | 1  | Rulebook     | [`01_rulebook.md`](01_rulebook.md)   | done        |
 | 2  | Tooling      | [`02_tooling.md`](02_tooling.md)     | done        |
-| 3  | Gold, pilot, batches | [`03_batches.md`](03_batches.md) | in progress |
+| 3  | Gold, pilot, batches | [`03_batches.md`](03_batches.md) | done |
 
 Later phases (gold, pilot, batches, rebuild) are written when phase 2 closes.
 
@@ -37,3 +37,12 @@ Append-only. Newest at the bottom.
   the main session, all accepted. Its eight rule gaps became six rules in the rulebook (sibling
   words, a near sense, pronominal and fixed constructions, formal vs archaic, gloss over part of
   speech, gender and number), matching how the pilot labelled them.
+- 2026-12-25 : batches `g0002` to `g0017` (sonnet high, `g0005` at medium): all 1,610 pairs
+  labelled, 931 a, 679 n, 288 edge cases; reports and flagged items read, a sample of 20 `a` of
+  `g0008` read, all accepted (`b46b43c`). Rebuilt: 929 new senses (sense additions 1,017 to
+  1,946, 0 stale), seed restored and re-parquetized, gate invariants PASS; all 931 added cognates
+  now show among their pt card's it words. Q3: 516 of the 923 it words changed their best sense
+  (the added meaning has the higher frequency); only 3 of them are false friends, whose hint
+  shows the best sense (*indiretto*, *ingannare*, *media*), all to an equal or better sense, and
+  it cards are not drilled, so it stays as is. 40 card meanings flagged as wrong for the pt
+  word went to `open_points.md` for a card-sense re-check. Gold still awaits the user's read.

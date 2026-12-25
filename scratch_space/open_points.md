@@ -104,18 +104,17 @@ The fix: point each at the doc whose topic it is, or drop it, file by file; and 
 check the "phase N" form so new ones are caught.
 Found in `18_licensing/02_license_files.md`, parked by `18_licensing/00_start.md` Q15.
 
-## it cognate missing from the card's meaning
+## Card meanings that look wrong, from the cognate-gap review
 
-A card lists its look-alikes, and an it cognate of the pt word is often not a word of the
-card's meaning: pt *carreira* lists it *carriera* as a cognate, but the meaning "the
-particular occupation for which you are trained" has only *vocazione*, so *carriera* is never
-offered as a translation. Measured on the 0.9.0 build (2026-11-17): of the 19,599 pt cards
-acerta draws, 2,438 have an it cognate of the same part of speech, and for 1,350 of them the
-cognate has no sense on the card's meaning. Some are right, the cognate meaning something
-else (*perversão* / *perversità*); some are gaps (*época* / *epoca*, *operar* / *operare*,
-*restaurar* / *restaurare*, *maestria* / *maestria*).
-The fix is a review that adds the real gaps through `sense_additions.jsonl`, with its own
-rulebook. Left out of `22_meaning_members`, which only removes and reorders words.
+The cognate-gap review of `27_it_cognate_gaps` flagged 40 pairs (`!` rows of
+`data/curated/cognate_gap_log.jsonl` whose reason mentions the card) where the pt card's meaning
+looks wrong for the pt word: *ponderado* on "ponderous", *prognóstico* on "omen", *sesta* on
+"doze", *tramar* on "brew", *picante* on "sour or bitter", *torrente* on a volley of gunfire,
+*notoriedade* on a limelight lamp, *conquistar* on "suppress", and more.
+They were all reviewed by the card-sense review before; a fix is a card-sense re-check of those
+cards (`sense_review_cli` re-check), which may pin another sense or drop the link.
+The same review also met two bad it lemmas, *sufficente* (for *sufficiente*) and *numeri* (a
+plural), and it *alcool* beside *alcol*.
 
 ## Plain cognates the look-alike generator misses
 
@@ -144,9 +143,10 @@ The false-friend meaning re-check `f9001` (in `26_review_backlog`) pinned the ma
 en *post*, it *mensa*, *quinta*, *terza*, *sesta*, kept it *matricola*, and found the main meaning
 missing from WordNet for it *redazione* (newsroom, editorial staff) and *tratto* (a stretch);
 those two need a sense addition.
-Left: it *controllore*, *indiretto*, *persa*, *prestazione*, *sigillo*, *tremendo*, which that
+Left: it *controllore*, *persa*, *prestazione*, *sigillo*, *tremendo*, which that
 review never labelled (look-alikes of partial pairs, off its worklist), so its re-check refuses
 them; a fix is a best-sense pin through another path, or widening the worklist.
+it *indiretto* moved to "indirect" on its own, when the cognate-gap review gave it that sense.
 
 ## Full false friends that share the main meaning
 

@@ -1,5 +1,5 @@
 ---
-status: in progress
+status: done
 priority: 0
 description: |
   A pt card lists its it cognate as a look-alike, but often the cognate has no sense on the
