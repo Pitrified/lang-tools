@@ -16,7 +16,7 @@ and 0.17.0. Analysis and decisions in [`00_start.md`](00_start.md).
 | -- | --------------------- | ---------------------------------------- | ------- |
 | 1  | `add --no-pin`        | [`01_no_pin.md`](01_no_pin.md)           | done    |
 | 2  | it batch, apply       | [`02_it_batch.md`](02_it_batch.md)       | done    |
-| 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | in progress |
+| 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | done    |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
 
@@ -31,3 +31,8 @@ Append-only. Newest at the bottom.
 - 2026-12-25 : phase 2 - `02.1_concepts.tsv` written (90 concepts); one sonnet batch wrote
   `02.2_it_words.tsv` (141 rows, 3 concepts with no it word). All rows read, 2 removed; 139
   applied (100 pins, 39 links) with `add_sense`.
+- 2026-12-25 : phase 3 - rebuilt (sense additions 2,822, 868 lemmas created, 0 stale; best senses
+  18,852 pinned), gate invariants PASS, `make check` 643 passed, docs build clean. Cards
+  spot-checked: pt *pode*, *eu*, *mas*, *pichar* list it words; it *potere*, *dovere*, *nessuno*
+  pinned; new it *io*, *di*, *il*, *tabellina*; *pendenza* (a link) keeps "slope". Open point
+  narrowed to es and fr. CHANGELOG 0.17.0, version bump, tag `v0.17.0`. Folder done.

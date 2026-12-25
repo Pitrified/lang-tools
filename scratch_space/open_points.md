@@ -176,10 +176,10 @@ A fix is a rewording in `docs/guides/sense_review.md`, a deliberate rulebook cha
 is on every row. Gold labels write nothing, so the corpus is unaffected.
 Found in `25_card_meaning_review/03_waves.md`.
 
-## Manual concepts with no it, es or fr members
+## Manual concepts with no es or fr members
 
-The 90 manual concepts (`data/curated/concept_additions.jsonl`: the modal verbs, the closed-class
-words, and 24 everyday pt meanings WordNet lacks, such as *pichar* "spray graffiti" and *gabarito*
-"answer key") have only en members plus the words a sense addition links. Their pt cards show no it
-translation, and the it, es, fr lemmas have no card on them. A fix is a sense-addition pass per
-language over the manual concepts. Found in `29_card_sense_leftovers/03_release.md`.
+The 90 manual concepts (`data/curated/concept_additions.jsonl`: the modal verbs, the
+closed-class words, and 24 everyday pt meanings WordNet lacks) have en, pt and, since
+`30_manual_concept_translations`, it members, but no es or fr ones: es *poder* and fr *pouvoir*
+are still the noun "power", and es *yo*, fr *je* have no card. The same route applies: one batch
+per language naming the words with `pin` or `link`, applied through `sense_review.add_sense`.
