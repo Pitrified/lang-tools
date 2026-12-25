@@ -547,11 +547,12 @@ cause. `maintenance` holds the shared pieces (`ReviewStatus`, `write_jsonl` /
 | `best_senses.jsonl` | card-sense review; false-friend meaning review | the reviewing agent, under a rulebook | `apply_best_senses` |
 | `lead_translations.jsonl` | meaning review (lead batches) | the reviewing agent, under a rulebook | `apply_lead_translations` |
 | `shared_meaning_log.jsonl` | shared-meaning review | the reviewing agent, under a rulebook | `apply_shared_meanings` |
-| `sense_additions.jsonl` | card-sense review; meaning review (forms) | the reviewing agent, under a rulebook | `apply_sense_additions` |
+| `sense_additions.jsonl` | card-sense review; meaning review (forms); cognate-gap review | the reviewing agent, under a rulebook | `apply_sense_additions` |
 | `commonness_buckets.jsonl` | unranked-word review | the reviewing agent, under a rulebook | `unranked_review.with_bucket_zipf` |
 | `unranked_review_log.jsonl` | unranked-word review | the reviewing agent, under a rulebook | log only |
 | `meaning_review_log.jsonl` | meaning review | the reviewing agent, under a rulebook | log only |
 | `false_friend_meaning_log.jsonl` | false-friend meaning review | the reviewing agent, under a rulebook | log only |
+| `cognate_gap_log.jsonl` | cognate-gap review | the reviewing agent, under a rulebook | log only (its `a` rows are also sense additions) |
 | `concept_additions.jsonl` | written by hand for a meaning WordNet lacks | human | `apply_concept_additions` |
 
 Each job has a thin notebook under `notebooks/lexicon_maintain/` (`gloss_repair`,
@@ -644,6 +645,14 @@ inflected form, which the card shows. The manifest records the senses added, the
 created and the stale rows (a concept the build lacks, or a word that does not give the
 row's `lemma_id`) under `sense_additions`. A closed-class word takes an addition only to a
 curated concept: the hand corrections refuse a link to a WordNet one.
+
+The cognate-gap review (`ingestion.cognate_gap_review`, rulebook
+[Reviewing it cognate gaps](../guides/cognate_gap_review.md)) adds the it cognates a pt card's
+meaning lacks: its worklist is every `cognate` look-alike in it of a drill card, of the card's
+part of speech, with no sense on the card's concept, in level order. An `a` label appends an
+accepted sense addition of the cognate on the card's concept, a `n` only a row of
+`cognate_gap_log.jsonl`, and a later `n` on a pair that had `a` appends the `add: false` row
+that retracts it.
 
 The inflected forms (`ingestion.inflections`) get a lemma by rule rather than by row. The
 sources list base words only, so a frequent pt form such as *anos*, *foi* or *boa* had no
