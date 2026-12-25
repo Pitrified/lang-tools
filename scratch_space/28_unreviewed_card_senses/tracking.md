@@ -45,3 +45,9 @@ Append-only. Newest at the bottom.
   100 drops, 91 additions, 7 lemmas dropped (pre-1990 *vector*, *electricidade*, *arquitectura*;
   misspelt *rápidamente*; *csi*, *ies*, ω), gold 11/11. Word-class sweep clean. Main-session fix:
   *escoteiro* given the literal "Boy Scout member" beside the figurative "naive man".
+- 2026-12-25 : wave 5, `s0075` to `s0082` (1,600 cards, C1 into C2; `s0079` at medium): about 80
+  pins, 57 drops, 122 additions, 9 lemmas dropped (pre-1990 *optimismo*, *insecto*; *gill*,
+  *apertura*, *kiribati*, *faraday*, *bbs*, *arão* (its frequency is the name), δ), gold 13/13.
+  Word-class sweep: *minuciosamente* and *revigorante* are mistyped cards with right links.
+  Main-session fix: *galopante* given the adjective "unrestrained and violent" and its "rider" dropped.
+  Batches at C level keep more cards (about 170 of 200) and add more meanings than pin.
