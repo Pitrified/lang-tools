@@ -41,3 +41,7 @@ Append-only. Newest at the bottom.
   waves 2 and 3 found two mismatches: *invertido* kept (its card is mistyped as an adverb),
   *antecipado* moved from an adverb to the adjective "before the expected time". *elitista* (dropped
   for lack of an adjective concept) restored with the noun "an elitist".
+- 2026-12-25 : wave 4, `s0067` to `s0074` (1,600 cards, C1; `s0070` at medium): about 275 pins,
+  100 drops, 91 additions, 7 lemmas dropped (pre-1990 *vector*, *electricidade*, *arquitectura*;
+  misspelt *rápidamente*; *csi*, *ies*, ω), gold 11/11. Word-class sweep clean. Main-session fix:
+  *escoteiro* given the literal "Boy Scout member" beside the figurative "naive man".
