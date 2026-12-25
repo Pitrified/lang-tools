@@ -15,7 +15,7 @@ open points closed. Analysis and decisions in [`00_start.md`](00_start.md).
 | #  | Phase                 | Plan                                     | Status  |
 | -- | --------------------- | ---------------------------------------- | ------- |
 | 1  | Re-check flagged      | [`01_recheck.md`](01_recheck.md)         | done    |
-| 2  | Concept additions     | [`02_concepts.md`](02_concepts.md)       | planned |
+| 2  | Concept additions     | [`02_concepts.md`](02_concepts.md)       | in progress |
 | 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | planned |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
@@ -33,3 +33,7 @@ Append-only. Newest at the bottom.
   *constipação* BR "constipation", *oculto* "hidden"), gold 6/6. Word-class sweep: only real-class
   fixes and words with both classes. 29 `concept` lines written to the notes files. *carbohidrato*'s
   addition retracted (Spanish spelling; its card goes at the rebuild).
+- 2026-12-25 : phase 2 - the 29 concept lines looked up against every en member (and *beast*,
+  *tarry*, *delay*, *bid*): none has an existing concept. Collected in
+  [`02.1_proposals.md`](02.1_proposals.md), 24 recommended to add, 5 to skip; waiting for the
+  user's read.
