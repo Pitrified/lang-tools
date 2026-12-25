@@ -7,6 +7,28 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.16.0] - 2026-12-25
+
+The cards that the 0.15.0 review left flagged as unsure got a second look, and 24 everyday pt
+meanings WordNet lacks are now concepts. The 455 flagged cards were re-checked by Claude subagents
+(92 meanings added, 13 wrong links dropped, 5 words removed, gold 6/6): *crasso* now reads
+"egregious", *oculto* "hidden". Where no concept existed, the reviewers proposed one; the 24
+accepted proposals became concept additions, each pinned as its word's card (*pichar* "spray
+graffiti", *capoeira* the martial art, *gabarito* "answer key", *licitação* "public tender",
+*demorar* "take a long time"). *carbohidrato*, a Spanish spelling, has no card any more.
+
+### Changed
+
+- `docs/library/lexicon.md`: concept additions may also come from a card-sense reviewer's
+  proposal the user accepted.
+
+### Data
+
+- Concepts 117,725 to 117,749 (manual 66 to 90), senses 576,322 to 576,508, pt lemmas 61,841 to
+  61,836; sense additions 2,568 to 2,683 (0 stale). The committed sample seed is unchanged.
+
+---
+
 ## [0.15.0] - 2026-12-25
 
 Every drill card has now had its meaning checked: the 10,400 pt cards that no card-sense review had

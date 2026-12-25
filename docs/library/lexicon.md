@@ -553,7 +553,7 @@ cause. `maintenance` holds the shared pieces (`ReviewStatus`, `write_jsonl` /
 | `meaning_review_log.jsonl` | meaning review | the reviewing agent, under a rulebook | log only |
 | `false_friend_meaning_log.jsonl` | false-friend meaning review | the reviewing agent, under a rulebook | log only |
 | `cognate_gap_log.jsonl` | cognate-gap review | the reviewing agent, under a rulebook | log only (its `a` rows are also sense additions) |
-| `concept_additions.jsonl` | written by hand for a meaning WordNet lacks | human | `apply_concept_additions` |
+| `concept_additions.jsonl` | written by hand for a meaning WordNet lacks, or from a card-sense reviewer's proposal the user accepted | human | `apply_concept_additions` |
 
 Each job has a thin notebook under `notebooks/lexicon_maintain/` (`gloss_repair`,
 `slug_qualifiers`, `form_review`, `gloss_backfill`). The jobs run through
