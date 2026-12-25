@@ -14,7 +14,7 @@ and 0.17.0. Analysis and decisions in [`00_start.md`](00_start.md).
 
 | #  | Phase                 | Plan                                     | Status  |
 | -- | --------------------- | ---------------------------------------- | ------- |
-| 1  | `add --no-pin`        | [`01_no_pin.md`](01_no_pin.md)           | planned |
+| 1  | `add --no-pin`        | [`01_no_pin.md`](01_no_pin.md)           | done    |
 | 2  | it batch, apply       | [`02_it_batch.md`](02_it_batch.md)       | planned |
 | 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | planned |
 
@@ -26,3 +26,5 @@ Append-only. Newest at the bottom.
 
 - 2026-12-25 : bootstrapped from the open point "Manual concepts with no it, es or fr members";
   Q1 to Q4 answered (it only, `--no-pin`, main session reads, 0.17.0).
+- 2026-12-25 : phase 1 - `add_sense(..., pin=False)` and `sense_review_cli add --no-pin`; test
+  extended; docs and CLI docstring; `make check` 643 passed.

@@ -1,5 +1,5 @@
 ---
-status: planned
+status: done
 ---
 
 # Phase 1 - `sense_review_cli add --no-pin`
@@ -22,3 +22,10 @@ Context: [`00_start.md`](00_start.md) Q2.
 ## Done when
 
 - `make check` passes.
+
+## What the implementation found
+
+- `docs/guides/missing_senses.md` mentions `add` only for capitalised names, so it needed no
+  line; the flag is named in `docs/library/lexicon.md` and the CLI module docstring.
+- The test's no-pin case first used *ser*, which passed its link to *são* (a form of *ser*) at
+  build and broke the retraction check; it uses *existir*, after the retraction.

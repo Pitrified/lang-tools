@@ -726,8 +726,9 @@ same rules. The method is in [Missing senses](../guides/missing_senses.md).
 A wrong verdict is corrected by hand with a later row, since only the latest row counts in
 each file: `sense_review_cli restore` writes a `drop: false` row that brings a dropped sense
 back, with its lemma, `pin` pins another sense, `add` links and pins a missing meaning
-(`add --retract` takes back an addition, since an addition wins over a drop), and `drop` drops
-a wrong link met outside a batch.
+(`add --retract` takes back an addition, since an addition wins over a drop; `add --no-pin`
+links without the pin, for a translation of a word whose everyday meaning is another concept),
+and `drop` drops a wrong link met outside a batch.
 
 ## Ingestion
 

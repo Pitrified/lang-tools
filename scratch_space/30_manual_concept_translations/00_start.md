@@ -1,5 +1,5 @@
 ---
-status: planned
+status: in progress
 priority: 0
 description: |
   The 90 manual concepts (modal verbs, closed-class words, and the 24 everyday pt meanings

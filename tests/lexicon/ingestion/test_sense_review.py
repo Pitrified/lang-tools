@@ -544,6 +544,16 @@ def test_add_checks_the_concept_and_the_closed_class(tmp_path: Path) -> None:
     senses = rebuilt.senses_for_lemma(lemma_id("são", "pt"))
     assert be not in {concept_key(sense.concept_id) for sense in senses}
 
+    # a link without the pin writes no best-sense row, and the link applies at build
+    pins_before = read_jsonl(BestSense, curated_path(tmp_path, BEST_SENSES_FILE))
+    rows = add_sense(tmp_path, store, "existir", "pt", be, reason="link", pin=False)
+    assert [type(row).__name__ for row in rows] == ["SenseAddition"]
+    assert read_jsonl(BestSense, curated_path(tmp_path, BEST_SENSES_FILE)) == (
+        pins_before
+    )
+    linked = _build(tmp_path).senses_for_lemma(lemma_id("existir", "pt"))
+    assert be in {concept_key(sense.concept_id) for sense in linked}
+
 
 def test_a_closed_class_word_takes_a_curated_concept(tmp_path: Path) -> None:
     as_like = ConceptAddition(
