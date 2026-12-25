@@ -26,3 +26,5 @@ Append-only. Newest at the bottom.
   (48 pt lemmas, 108 senses, 17 look-alike edges, from the dropped words). Spot check: the cards
   now lead *experimentar* with *experience*, *executar* with *perform*, *possuir* with *own*.
   No release: version, CHANGELOG and tag untouched.
+- 2026-12-25 : spun off [`27_it_cognate_gaps`](../27_it_cognate_gaps/00_start.md) (draft): the it
+  cognate gaps, measured at 1,610 cards on this rebuild, with a draft rulebook for the user.
