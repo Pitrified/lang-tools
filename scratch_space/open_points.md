@@ -175,3 +175,14 @@ The "wrong link" rule names *homens* as a cause of a wrong link, which reads as 
 A fix is a rewording in `docs/guides/sense_review.md`, a deliberate rulebook change since its hash
 is on every row. Gold labels write nothing, so the corpus is unaffected.
 Found in `25_card_meaning_review/03_waves.md`.
+
+## Card-sense leftovers from the full drill-card pass
+
+The pass over every drill card (`28_unreviewed_card_senses/02_batches.md`) left a few calls open.
+- Acronyms are handled unevenly: *ies*, *bbs* and *csi* were dropped, *dpoc* (COPD) and *cree* kept.
+- *carbohidrato* is the Spanish spelling (pt *carboidrato*, *carbo-hidrato*) but was given a meaning.
+- Meanings with no concept to link: *pichar* (graffiti), *cuíca* (the drum), *garrafada* (herbal
+  remedy), *gabarito* (answer key), *pároco* (parish priest), *chimarrão*, *capoeira*, *emulador*.
+  A fix needs new concepts, which the card-sense review cannot make.
+- A few cards are typed with the wrong part of speech (*invertido*, *minuciosamente*, *revigorante*,
+  *galopante*, *moroso*); their links are right, the card type is not.

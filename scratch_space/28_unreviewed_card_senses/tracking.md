@@ -51,3 +51,9 @@ Append-only. Newest at the bottom.
   Word-class sweep: *minuciosamente* and *revigorante* are mistyped cards with right links.
   Main-session fix: *galopante* given the adjective "unrestrained and violent" and its "rider" dropped.
   Batches at C level keep more cards (about 170 of 200) and add more meanings than pin.
+- 2026-12-25 : wave 6, `s0083` to `s0094` (2,400 cards, C2): about 160 pins, 125 drops, 213
+  additions, 8 lemmas dropped (pre-1990 *dialéctica*, *objectivamente*; *karo*, *crux*, φ, γ, ρ,
+  and one more), gold 13/13. The mistyped-card prompt line worked: *vagear*, *zigzaguear*,
+  *engomar*, *lasciva*, *moroso*, *indubitável* now link their real class. Main-session fixes:
+  *escuteiro* given the Boy Scout member, *purista* the noun "a purist". Status 18,769/18,769:
+  every drill card has a card-sense review. Leftovers parked in `scratch_space/open_points.md`.
