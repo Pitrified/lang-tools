@@ -7,6 +7,25 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.15.0] - 2026-12-25
+
+Every drill card has now had its meaning checked: the 10,400 pt cards that no card-sense review had
+read (A1 to C2, 11,055 less those with a best sense already) were reviewed level by level from A1 by
+Claude subagents under the card-sense rulebook. 1,362 cards were pinned to a better sense, 609
+meanings were added, 470 wrong links dropped and 51 words removed (single letters, Greek letters,
+acronyms and pre-1990 spellings such as *objectivo*, *actual*, *electricidade*), with gold 66/66.
+A word-class check over every added meaning and a few hand corrections followed (*idem* "in
+addition", *antecipado* "before the expected time", *galopante* "unrestrained", *escoteiro* "Boy
+Scout").
+
+### Data
+
+- Senses 576,220 to 576,322, pt lemmas 61,906 to 61,841, look-alikes 10,215 to 10,191; sense
+  additions 1,957 to 2,568 (0 stale). Every pt drill card has a card-sense review (18,769). The
+  committed sample seed is unchanged.
+
+---
+
 ## [0.14.0] - 2026-12-25
 
 An it cognate is now a translation of its pt card where Italian uses it for the card's meaning:

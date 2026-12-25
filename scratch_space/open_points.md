@@ -104,18 +104,6 @@ The fix: point each at the doc whose topic it is, or drop it, file by file; and 
 check the "phase N" form so new ones are caught.
 Found in `18_licensing/02_license_files.md`, parked by `18_licensing/00_start.md` Q15.
 
-## Drill cards with no card-sense review
-
-The card-sense worklist holds the most frequent cards and the cards whose meaning has one pt
-word: 7,678 lemmas. The other drill cards, whose meaning has two pt words or more, had their
-meaning's words reviewed (meaning review) but never whether the card shows the right sense.
-On the rebuild of `27_it_cognate_gaps` (2026-12-25), 11,055 of the 18,628 pt drill cards
-(`meaning_review.drill_cards`) are in that state: A1 246, A2 383, B1 774, B2 1,866, C1 3,489,
-C2 4,297. The cognate-gap review met 40 of them showing a wrong meaning (pt *ponderado* on
-"ponderous", *sesta* on "doze").
-A fix is a card-sense review of them by level, A1 first: `sense_review_cli worklist-add` appends
-lemma ids to the worklist, and `serve` or `recheck` then serves them; about 111 batches.
-
 ## Bad it lemmas met by the cognate-gap review
 
 The cognate-gap review of `27_it_cognate_gaps` met it *sufficente* (a misspelling of
@@ -187,3 +175,14 @@ The "wrong link" rule names *homens* as a cause of a wrong link, which reads as 
 A fix is a rewording in `docs/guides/sense_review.md`, a deliberate rulebook change since its hash
 is on every row. Gold labels write nothing, so the corpus is unaffected.
 Found in `25_card_meaning_review/03_waves.md`.
+
+## Card-sense leftovers from the full drill-card pass
+
+The pass over every drill card (`28_unreviewed_card_senses/02_batches.md`) left a few calls open.
+- Acronyms are handled unevenly: *ies*, *bbs* and *csi* were dropped, *dpoc* (COPD) and *cree* kept.
+- *carbohidrato* is the Spanish spelling (pt *carboidrato*, *carbo-hidrato*) but was given a meaning.
+- Meanings with no concept to link: *pichar* (graffiti), *cuíca* (the drum), *garrafada* (herbal
+  remedy), *gabarito* (answer key), *pároco* (parish priest), *chimarrão*, *capoeira*, *emulador*.
+  A fix needs new concepts, which the card-sense review cannot make.
+- A few cards are typed with the wrong part of speech (*invertido*, *minuciosamente*, *revigorante*,
+  *galopante*, *moroso*); their links are right, the card type is not.
