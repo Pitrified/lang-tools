@@ -1,5 +1,5 @@
 ---
-status: planned
+status: done
 ---
 
 # Phase 2 - the it batch and its rows
@@ -27,3 +27,12 @@ output and applies it. Context: [`00_start.md`](00_start.md); depends on
 ## Done when
 
 - The rows are applied and committed with the TSVs.
+
+## What the implementation found
+
+- The batch wrote 141 rows (102 `pin`, 39 `link`; 94 words new to the corpus) and 3 `# none`
+  concepts (*answer-key*, *two-story-house*, *go-through-procedure*: Italian uses a phrase).
+  All rows read; *franchisee* (the loan; *affiliato* covers it) and *giuslavoristico* (a
+  labour-law term) removed; no word pinned twice. The applied file is `02.3_it_words_applied.tsv`.
+- The rows were applied in one process through `sense_review.add_sense` (the function the CLI
+  calls), not 139 CLI starts.

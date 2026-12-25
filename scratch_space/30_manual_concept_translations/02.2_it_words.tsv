@@ -1,0 +1,145 @@
+concept_key	slug	it_word	action	reason
+96b457c8f204	can-be-able	potere	pin	modal can/may; card is the noun power
+a0785e55476c	must-have-to	dovere	pin	modal must/have to; card is the noun duty
+d05652d4d1f5	pronoun-i	io	pin	subject I
+eca50ef035a1	pronoun-me	mi	pin	unstressed object me
+eca50ef035a1	pronoun-me	me	pin	stressed object, after preposition
+fd39b612b88b	pronoun-you	tu	pin	subject you, informal
+fd39b612b88b	pronoun-you	ti	pin	unstressed object you
+fd39b612b88b	pronoun-you	te	pin	stressed object you
+fd39b612b88b	pronoun-you	voi	pin	you plural
+fd39b612b88b	pronoun-you	vi	pin	object you plural
+863407e8f94e	pronoun-he	lui	pin	he, him
+863407e8f94e	pronoun-he	lo	link	direct object him; card is the article
+bfa806b163cd	pronoun-she	lei	pin	she, her
+bfa806b163cd	pronoun-she	la	link	direct object her; card is the article
+426c4de3476d	pronoun-we	noi	pin	we, us
+426c4de3476d	pronoun-we	ci	pin	object us
+339f8473469a	pronoun-they	loro	pin	they, them
+339f8473469a	pronoun-they	li	pin	object them masculine
+339f8473469a	pronoun-they	le	link	object them feminine; card is the article
+627767a2b1e7	pronoun-oneself	si	pin	reflexive pronoun
+627767a2b1e7	pronoun-oneself	sé	pin	stressed reflexive
+a7d654748687	pronoun-to-him-her	gli	link	to him; card is the article
+a7d654748687	pronoun-to-him-her	le	link	to her; card is the article
+0d27a3386b4e	possessive-my	mio	pin	my, mine
+b2d727e1c23e	possessive-your	tuo	pin	your, informal singular
+b2d727e1c23e	possessive-your	vostro	pin	your, plural
+77a782e2d912	possessive-his-her-their	suo	pin	his, her, its, formal your
+77a782e2d912	possessive-his-her-their	loro	link	their; card is the pronoun they
+57313003f9a9	possessive-our	nostro	pin	our, ours
+780a7f0c519c	demonstrative-this	questo	pin	this, near the speaker
+6d02a4c6cd52	demonstrative-that	quello	pin	that, the one mentioned or near the listener
+f265ece75e17	demonstrative-that-yonder	quello	link	that far from both; card is the nearer that
+a88033db37d1	indefinite-everything	tutto	link	everything; card is the quantifier all
+5ad7d0e9cf29	indefinite-something	qualcosa	pin	something
+acde03e19976	indefinite-nobody	nessuno	pin	nobody; card is the noun nonentity
+00ca6b411fa0	quantifier-each	ogni	pin	each, every before a noun
+00ca6b411fa0	quantifier-each	ciascuno	pin	each, one by one
+00ca6b411fa0	quantifier-each	ognuno	pin	each one, pronoun
+a95b5d41aec1	quantifier-any	qualsiasi	link	any; card already the any sense
+a95b5d41aec1	quantifier-any	qualunque	pin	any; card is the sense ordinary
+5e4ced37774d	quantifier-some	alcuno	link	some; card already a quantifier
+5e4ced37774d	quantifier-some	qualche	link	some; card already a quantifier
+2718fad7d35c	quantifier-both	entrambi	pin	both
+2718fad7d35c	quantifier-both	ambedue	pin	both, common variant
+4c49a156525d	quantifier-such	tale	pin	such; card is the noun man
+a546375d4255	interrogative-who	chi	pin	who, whom
+86bb42fbb0dc	interrogative-what	che	link	what; card is the conjunction that
+86bb42fbb0dc	interrogative-what	cosa	link	what; card is the noun thing
+58fccf616f45	interrogative-which	quale	pin	which
+db928c2f9ebf	interrogative-how-much	quanto	pin	how much, how many
+508f3a3898aa	interrogative-where	dove	pin	where
+44caf929f5ef	interrogative-how	come	pin	how
+cee2efc49bd8	adverb-even	perfino	link	even; card already this sense
+cee2efc49bd8	adverb-even	persino	link	even; card already this sense
+cee2efc49bd8	adverb-even	addirittura	pin	even, stressing the extreme
+735ebfa8954c	article-the	il	pin	the, masculine singular
+735ebfa8954c	article-the	lo	pin	the, masculine before s+consonant, z, gn
+735ebfa8954c	article-the	la	pin	the, feminine singular
+735ebfa8954c	article-the	i	pin	the, masculine plural
+735ebfa8954c	article-the	gli	pin	the, masculine plural before vowel, s+consonant
+735ebfa8954c	article-the	le	pin	the, feminine plural
+cab8fc8da4fd	article-a	un	pin	a, masculine
+cab8fc8da4fd	article-a	uno	link	a, masculine before s+consonant, z; card is the number
+cab8fc8da4fd	article-a	una	pin	a, feminine
+462e87c902fc	preposition-of-from	di	pin	of
+462e87c902fc	preposition-of-from	da	pin	from
+b492c189e26d	preposition-in-on	in	pin	in
+b492c189e26d	preposition-in-on	su	pin	on
+b492c189e26d	preposition-in-on	a	link	at a place; card is to-at
+ce711054b13d	preposition-to-at	a	pin	to, at
+32e065b1ca68	preposition-for	per	pin	for, in order to
+e0804078950d	preposition-with	con	pin	with
+35813a608524	preposition-by	da	link	by the doer; card is from
+35813a608524	preposition-by	per	link	by, through a place; card is for
+35813a608524	preposition-by	tramite	link	by means of; pinned on through
+963772048bd9	preposition-about	su	link	about, on a topic; card is on
+963772048bd9	preposition-about	sopra	link	over, on top of; card is above
+9d3ca0b8b58d	preposition-until	fino	pin	until, up to (fino a)
+04d421756acb	preposition-without	senza	pin	without
+af4dff2cc81c	preposition-between	tra	pin	between, among
+af4dff2cc81c	preposition-between	fra	pin	between, among
+145913d5b2e0	preposition-under	sotto	link	under; card already below
+532b13690f48	preposition-after	dopo	link	after; card already this sense
+573fc4b37941	preposition-since	da	link	since; card is from
+67a05cfed69c	preposition-against	contro	pin	against
+2fd164c286c0	preposition-during	durante	pin	during
+60cbd8ff8279	preposition-through	attraverso	pin	through, across
+60cbd8ff8279	preposition-through	tramite	pin	by means of, through
+52af89014418	preposition-behind	dietro	link	behind; card already the rear sense
+6a6766a7b716	preposition-despite	nonostante	pin	despite
+6a6766a7b716	preposition-despite	malgrado	pin	despite; card is the noun misfortune
+503576e2301e	conjunction-and	e	pin	and
+dfae76fb80f5	conjunction-but	ma	pin	but
+dfae76fb80f5	conjunction-but	però	pin	but, yet
+053bbade1608	conjunction-or	o	pin	or
+053bbade1608	conjunction-or	oppure	pin	or, else
+522697ba1f49	conjunction-because	perché	pin	because
+522697ba1f49	conjunction-because	poiché	pin	since, because
+522697ba1f49	conjunction-because	siccome	pin	since, as, clause first
+fd46bb0a41ed	conjunction-if	se	pin	if, whether
+a2807effa607	conjunction-nor	né	pin	nor, neither
+a2807effa607	conjunction-nor	nemmeno	link	not even; card already intensive
+a2807effa607	conjunction-nor	neanche	link	not even; card already negation
+a2807effa607	conjunction-nor	neppure	pin	not even
+e06cc2c07b85	conjunction-when	quando	pin	when
+7af0d120c36b	conjunction-while	mentre	pin	while, whereas
+a7de74456420	conjunction-although	sebbene	pin	although
+a7de74456420	conjunction-although	benché	pin	although
+44ec1b21272c	conjunction-however	tuttavia	link	however; card already this sense
+44ec1b21272c	conjunction-however	comunque	link	however; card already this sense
+44ec1b21272c	conjunction-however	però	link	however; pinned on but
+83f73caf85ad	conjunction-that	che	pin	that, introducing a clause
+721390031f79	conjunction-than	che	link	than, before non-noun; pinned on that
+721390031f79	conjunction-than	di	link	than before a noun; pinned on of
+db271f2088c8	conjunction-as-like	come	link	as, like; pinned on how
+eb5fd0c4a3d8	public-tender	appalto	pin	public contract tender (gara d'appalto)
+eb5fd0c4a3d8	public-tender	gara	link	tender competition; card is the contest
+2c0db7faf98c	capoeira-martial-art	capoeira	pin	loanword used in Italian
+a4ebe8a0c464	relating-to-wages	salariale	pin	wage-related
+ddd501ac6cad	relating-to-labour	lavorativo	pin	relating to work
+ddd501ac6cad	relating-to-labour	giuslavoristico	pin	labour law, relating to employment law
+c6bf762bf78f	wild-beast	belva	pin	wild fierce animal
+c6bf762bf78f	wild-beast	fiera	link	wild beast; card is the fair
+0c59ac0c82f5	take-long	tardare	link	be slow to arrive; card is act later than planned
+96283cb86f24	emulator-software	emulatore	pin	software emulator
+aa10784cf933	pending-matter	pendenza	link	outstanding matter; card is slope
+24897661b328	spray-graffiti	taggare	pin	tag, spray graffiti
+2069147200bd	reuse-act	riutilizzo	pin	reuse
+2069147200bd	reuse-act	riuso	pin	reuse
+0bd66150a04d	speak-ironically	ironizzare	pin	speak ironically; card is mock
+054c0e96dbc1	shoe-rack	scarpiera	pin	shoe rack or cabinet
+c16a8501fd22	fermented	fermentato	pin	fermented
+3fcea3238552	chimarrao-drink	mate	pin	yerba mate drink
+a8cde7ef25b4	cooperativism	cooperativismo	pin	cooperative movement
+abf3b5c70804	franchisee	affiliato	link	franchisee in franchising; card is the follower
+abf3b5c70804	franchisee	franchisee	pin	business loanword in use
+2cc550811376	multiplication-table	tabellina	pin	times table
+2a51a24296d4	berimbau	berimbau	pin	loanword used in Italian
+968f348bd776	cuica-drum	cuica	pin	loanword used in Italian
+b09c5ab14f9e	piped-supply	canalizzato	pin	piped, as gas canalizzato
+fe6dba68e450	plant-pathology	fitopatologia	pin	plant pathology
+# none: answer-key no single word; Italian says griglia di correzione or le soluzioni (soluzionario is for exercise books)
+# none: two-story-house no single word; Italian says casa a due piani
+# none: go-through-procedure no single verb; Italian says seguire l'iter or essere in iter (tramitare means transmit)

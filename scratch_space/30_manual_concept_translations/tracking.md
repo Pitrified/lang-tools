@@ -15,8 +15,8 @@ and 0.17.0. Analysis and decisions in [`00_start.md`](00_start.md).
 | #  | Phase                 | Plan                                     | Status  |
 | -- | --------------------- | ---------------------------------------- | ------- |
 | 1  | `add --no-pin`        | [`01_no_pin.md`](01_no_pin.md)           | done    |
-| 2  | it batch, apply       | [`02_it_batch.md`](02_it_batch.md)       | planned |
-| 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | planned |
+| 2  | it batch, apply       | [`02_it_batch.md`](02_it_batch.md)       | done    |
+| 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | in progress |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
 
@@ -28,3 +28,6 @@ Append-only. Newest at the bottom.
   Q1 to Q4 answered (it only, `--no-pin`, main session reads, 0.17.0).
 - 2026-12-25 : phase 1 - `add_sense(..., pin=False)` and `sense_review_cli add --no-pin`; test
   extended; docs and CLI docstring; `make check` 643 passed.
+- 2026-12-25 : phase 2 - `02.1_concepts.tsv` written (90 concepts); one sonnet batch wrote
+  `02.2_it_words.tsv` (141 rows, 3 concepts with no it word). All rows read, 2 removed; 139
+  applied (100 pins, 39 links) with `add_sense`.

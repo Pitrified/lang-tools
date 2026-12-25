@@ -1,0 +1,91 @@
+concept_key	slug	lexfile	en_gloss	en_members	pt_members
+96b457c8f204	can-be-able	verb.stative	be able to do something, or be allowed to do it	can, be able to, may	pode, podem, podemos, podendo, poder, poderei, poderem, poderemos, poderia, poderiam, podermos, poderá
+a0785e55476c	must-have-to	verb.stative	be obliged or required to do something; also, be very likely to be so	must, have to	deva, devam, deve, devem, devemos, devendo, dever, deveria, deveriam, deverá, deverão, deveríamos
+d05652d4d1f5	pronoun-i	pron.personal	the speaker or writer, as the subject	I	eu
+eca50ef035a1	pronoun-me	pron.personal	the speaker or writer, as the object of a verb or after a preposition	me	comigo, me, mim
+fd39b612b88b	pronoun-you	pron.personal	the person or people spoken to	you	te, ti, tu, você, vocês
+863407e8f94e	pronoun-he	pron.personal	a man, boy or male animal already mentioned; also a thing (it)	he, him	ele, o
+bfa806b163cd	pronoun-she	pron.personal	a woman, girl or female animal already mentioned; also a thing (it)	she, her	a, ela
+426c4de3476d	pronoun-we	pron.personal	the speaker or writer together with others	we, us	nos, nós
+339f8473469a	pronoun-they	pron.personal	the people or things already mentioned	they, them	as, elas, eles, os
+627767a2b1e7	pronoun-oneself	pron.reflexive	the subject of the verb, as its own object	oneself, himself, herself, itself, themselves	consigo, se, si
+a7d654748687	pronoun-to-him-her	pron.personal	to or for him, her or you: the person something is given, said or done to	to him, to her, to you	lhe
+0d27a3386b4e	possessive-my	det.possessive	belonging to the speaker	my, mine	meu, meus, minha, minhas
+b2d727e1c23e	possessive-your	det.possessive	belonging to the person spoken to	your, yours	teu, tua
+77a782e2d912	possessive-his-her-their	det.possessive	belonging to him, her, it or them, or to you (formal)	his, her, its, their, your	dela, dele, deles, seu, seus, sua, suas
+57313003f9a9	possessive-our	det.possessive	belonging to the speaker and others	our, ours	nossa, nossas, nosso, nossos
+780a7f0c519c	demonstrative-this	det.demonstrative	the one here, near the speaker	this, these	desta, deste, esta, estas, este, estes, isto, nesta, neste
+6d02a4c6cd52	demonstrative-that	det.demonstrative	the one there, near the person spoken to, or just mentioned	that, those	dessa, dessas, desse, desses, disso, essa, essas, esse, esses, isso, nessa, nesse
+f265ece75e17	demonstrative-that-yonder	det.demonstrative	the one over there, away from both speaker and listener	that, those	aquela, aquele, aqueles, aquilo
+a88033db37d1	indefinite-everything	pron.indefinite	all things; the whole of something	everything, all	tudo
+5ad7d0e9cf29	indefinite-something	pron.indefinite	a thing that is not named or not known	something	algo
+acde03e19976	indefinite-nobody	pron.indefinite	no person	nobody, no one	ninguém
+00ca6b411fa0	quantifier-each	det.quantifier	every one of a group, taken one by one	each, every	cada
+a95b5d41aec1	quantifier-any	det.quantifier	one or some, no matter which	any, whichever	qualquer
+5e4ced37774d	quantifier-some	det.quantifier	a certain one or a few, not named	some, a certain	algum, umas, uns
+2718fad7d35c	quantifier-both	det.quantifier	the two together	both	ambos
+4c49a156525d	quantifier-such	det.quantifier	of that kind; like that	such	tais
+a546375d4255	interrogative-who	pron.interrogative	what person or people; the person that	who, whom	quem
+86bb42fbb0dc	interrogative-what	pron.interrogative	what thing; which thing	what	que
+58fccf616f45	interrogative-which	pron.interrogative	what one or ones out of a group	which, what	quais, qual
+db928c2f9ebf	interrogative-how-much	pron.interrogative	what amount or number	how much, how many	quanto
+508f3a3898aa	interrogative-where	adv.interrogative	in or to what place; the place in which	where	onde
+44caf929f5ef	interrogative-how	adv.interrogative	in what way or manner	how	como
+cee2efc49bd8	adverb-even	adv.focus	used to stress something surprising or extreme	even	até
+735ebfa8954c	article-the	det.article	the definite article: a particular one, already known	the	a, as, o, os
+cab8fc8da4fd	article-a	det.article	the indefinite article: one, any one, not a particular one	a, an	um, uma
+462e87c902fc	preposition-of-from	prep	belonging to, made of, or coming from	of, from	da, das, de, do, dos
+b492c189e26d	preposition-in-on	prep	inside, on top of, or at a place or a time	in, on, at	em, na, nas, no, nos, num, numa
+ce711054b13d	preposition-to-at	prep	towards a place or a person, or at a point in time	to, at	a, ao, aos, à, às
+32e065b1ca68	preposition-for	prep	meant for, towards, or in order to	for, to, in order to	para, pra
+e0804078950d	preposition-with	prep	together with, or using	with	com
+35813a608524	preposition-by	prep	the doer, the way or the cause; through a place	by, through, for, per	pela, pelas, pelo, pelos, por
+963772048bd9	preposition-about	prep	concerning; or on top of, over	about, on, over	sobre
+9d3ca0b8b58d	preposition-until	prep	up to a time or a place	until, up to	até
+04d421756acb	preposition-without	prep	not having; not with	without	sem
+af4dff2cc81c	preposition-between	prep	in the space or the group of	between, among	entre
+145913d5b2e0	preposition-under	prep	beneath; lower than	under, beneath	sob
+532b13690f48	preposition-after	prep	later than; following	after	após
+573fc4b37941	preposition-since	prep	starting at a time	since, from	desde
+67a05cfed69c	preposition-against	prep	in opposition to, or touching	against	contra
+2fd164c286c0	preposition-during	prep	throughout, or at a point in, a period	during	durante
+60cbd8ff8279	preposition-through	prep	from one side to the other; by means of	through, across	através
+52af89014418	preposition-behind	prep	at or to the back	behind, back	trás
+6a6766a7b716	preposition-despite	prep	without being stopped by	despite	apesar
+503576e2301e	conjunction-and	conj	joins words or clauses: also, in addition	and	e
+dfae76fb80f5	conjunction-but	conj	introduces a contrast	but	mas
+053bbade1608	conjunction-or	conj	introduces an alternative	or	ou
+522697ba1f49	conjunction-because	conj	for the reason that	because, since	pois, porque
+fd46bb0a41ed	conjunction-if	conj	on condition that; whether	if, whether	se
+a2807effa607	conjunction-nor	conj	and not; not even	nor, not even	nem
+e06cc2c07b85	conjunction-when	conj	at what time; at the time that	when	quando
+7af0d120c36b	conjunction-while	conj	during the time that; whereas	while	enquanto
+a7de74456420	conjunction-although	conj	despite the fact that	although, even though	embora
+44ec1b21272c	conjunction-however	conj	but still; nevertheless	however, nevertheless	entanto, porém
+83f73caf85ad	conjunction-that	conj	introduces a clause: I know that it is late	that	que
+721390031f79	conjunction-than	conj	introduces the second part of a comparison	than	que
+db271f2088c8	conjunction-as-like	conj	in the way that; in the role of	as, like	como
+eb5fd0c4a3d8	public-tender	noun.act	public procedure in which suppliers compete with bids to win a government contract	public tender, tender	licitação, licitações
+2c0db7faf98c	capoeira-martial-art	noun.act	Brazilian martial art that combines dance, acrobatics and music	capoeira	capoeira
+a4ebe8a0c464	relating-to-wages	adj.pert	relating to wages or salary	wage, salary	salariais, salarial
+ddd501ac6cad	relating-to-labour	adj.pert	relating to labour or employment, as in labour law	labor, labour	trabalhista, trabalhistas
+c6bf762bf78f	wild-beast	noun.animal	a wild, fierce animal	wild animal, wild beast	fera, feras
+0c59ac0c82f5	take-long	verb.stative	take a long time; be slow to arrive or finish	take long, take time	demoram, demorando, demorar, demoraram, demore, demorei, demoro, demorou
+96283cb86f24	emulator-software	noun.artifact	software or hardware that imitates another computer system	emulator	emulador
+9da46ee3b3d1	answer-key	noun.communication	the list of correct answers to a test or exam	answer key	gabarito
+d7111421383c	two-story-house	noun.artifact	a house with two or more floors	two-story house	sobrado
+aa10784cf933	pending-matter	noun.state	a matter that is still unresolved or outstanding	pending matter, outstanding issue	pendência
+24897661b328	spray-graffiti	verb.creation	write or spray graffiti on a wall or surface	graffiti, tag	pichar
+2069147200bd	reuse-act	noun.act	the act of using something again	reuse	reutilização
+05962c7e3bf6	go-through-procedure	verb.social	pass through the successive steps of an official or legal procedure	go through channels	tramita, tramitar
+0bd66150a04d	speak-ironically	verb.communication	speak ironically about something or someone	ironize	ironizar
+054c0e96dbc1	shoe-rack	noun.artifact	a rack or cabinet for storing shoes	shoe rack, shoe cabinet	sapateira
+c16a8501fd22	fermented	adj.all	having undergone fermentation	fermented	fermentado
+3fcea3238552	chimarrao-drink	noun.food	a hot bitter drink of yerba mate sipped through a metal straw from a gourd	chimarrão, mate	chimarrão
+a8cde7ef25b4	cooperativism	noun.cognition	the doctrine or movement of organizing cooperatives	cooperativism	cooperativismo
+abf3b5c70804	franchisee	noun.person	a person or business that holds a franchise	franchisee	franqueado
+2cc550811376	multiplication-table	noun.communication	a table of products used to learn multiplication	multiplication table, times table	tabuada
+2a51a24296d4	berimbau	noun.artifact	a Brazilian musical bow with a gourd resonator, used in capoeira	berimbau, musical bow	berimbau
+968f348bd776	cuica-drum	noun.artifact	a Brazilian friction drum that makes a squeaking sound, used in samba	cuíca, friction drum	cuíca
+b09c5ab14f9e	piped-supply	adj.all	supplied through pipes, as running water or gas	piped	canalizado
+fe6dba68e450	plant-pathology	noun.cognition	the branch of science that studies plant diseases	plant pathology, phytopathology	fitopatologia
