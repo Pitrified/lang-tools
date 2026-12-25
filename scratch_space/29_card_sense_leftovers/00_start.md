@@ -1,5 +1,5 @@
 ---
-status: planned
+status: done
 priority: 0
 description: |
   The calls the full card-sense pass (28_unreviewed_card_senses) left open: the 303 cards kept

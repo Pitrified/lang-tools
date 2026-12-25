@@ -1,5 +1,5 @@
 ---
-status: in progress
+status: done
 ---
 
 # Phase 3 - rebuild and release
@@ -15,3 +15,9 @@ status: in progress
 ## Done when
 
 - Gate invariants PASS; `make check` passes; the release commit and tag exist.
+
+## What the implementation found
+
+- The 24 new concepts carry only en members and their pt word, so their cards show no it
+  translation; parked in `scratch_space/open_points.md` ("Manual concepts with no it, es or fr
+  members").

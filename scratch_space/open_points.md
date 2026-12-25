@@ -176,13 +176,10 @@ A fix is a rewording in `docs/guides/sense_review.md`, a deliberate rulebook cha
 is on every row. Gold labels write nothing, so the corpus is unaffected.
 Found in `25_card_meaning_review/03_waves.md`.
 
-## Card-sense leftovers from the full drill-card pass
+## Manual concepts with no it, es or fr members
 
-The pass over every drill card (`28_unreviewed_card_senses/02_batches.md`) left a few calls open.
-- Acronyms are handled unevenly: *ies*, *bbs* and *csi* were dropped, *dpoc* (COPD) and *cree* kept.
-- *carbohidrato* is the Spanish spelling (pt *carboidrato*, *carbo-hidrato*) but was given a meaning.
-- Meanings with no concept to link: *pichar* (graffiti), *cuíca* (the drum), *garrafada* (herbal
-  remedy), *gabarito* (answer key), *pároco* (parish priest), *chimarrão*, *capoeira*, *emulador*.
-  A fix needs new concepts, which the card-sense review cannot make.
-- A few cards are typed with the wrong part of speech (*invertido*, *minuciosamente*, *revigorante*,
-  *galopante*, *moroso*); their links are right, the card type is not.
+The 90 manual concepts (`data/curated/concept_additions.jsonl`: the modal verbs, the closed-class
+words, and 24 everyday pt meanings WordNet lacks, such as *pichar* "spray graffiti" and *gabarito*
+"answer key") have only en members plus the words a sense addition links. Their pt cards show no it
+translation, and the it, es, fr lemmas have no card on them. A fix is a sense-addition pass per
+language over the manual concepts. Found in `29_card_sense_leftovers/03_release.md`.
