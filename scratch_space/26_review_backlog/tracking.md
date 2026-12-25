@@ -21,3 +21,8 @@ Append-only. Newest at the bottom.
   full to partial, the *bruto* note rewritten; `f9001`: 5 pins, *matricola* kept, *redazione* and
   *tratto* missing their main meaning. Both meaning worklists now fully reviewed (6,987 meanings,
   178 leads). Open points updated with what is left. `make check` 634 passed. Not yet rebuilt.
+- 2026-12-25 : committed `a66ed0d`; corpus rebuilt (sample seed restored and re-parquetized, as
+  in folders 22 to 25); quality gate invariants PASS, the report diff is the expected shrink
+  (48 pt lemmas, 108 senses, 17 look-alike edges, from the dropped words). Spot check: the cards
+  now lead *experimentar* with *experience*, *executar* with *perform*, *possuir* with *own*.
+  No release: version, CHANGELOG and tag untouched.
