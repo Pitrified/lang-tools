@@ -55,8 +55,25 @@ the meaning when you know it (`n # a grade is "voto"`).
   not "an embarrassing mistake" (`n!` when the two overlap).
 - **The part of speech matters.** Judge the cognate in the card's part of speech: a noun card
   needs the noun use, a verb card the verb.
-- **Formal Italian is still Italian.** A cognate that Italian uses for this meaning only in formal or
-  bureaucratic writing, when speech uses another word, is `a!`, not `n`: it is still Italian.
+- **A sibling word is `n`.** The look-alike is sometimes a relative of the right word, not the
+  word: the science and its practitioner (it *biologo* on "biology"), the act and the person
+  (it *collaborazione* on "collaborator"), the noun and its adjective (it *competente* on
+  "competence"). Label `n` and name the right word (`n # biologia`).
+- **A near sense already there does not block an `a`.** When the cognate already has a sense
+  close to the card's meaning, ask the same question: if Italian uses the cognate for the card's
+  meaning as written, `a`; the extra link is harmless.
+- **A pronominal or fixed construction counts.** A cognate used for the meaning only as a
+  reflexive (it *accamparsi*, to camp) or with a fixed preposition (it *abusare di*) is `a`:
+  the learner meets that word.
+- **Formal and literary Italian are still Italian; archaic is not.** A cognate that Italian uses
+  for this meaning only in formal, bureaucratic or literary writing still read today, when speech
+  uses another word, is `a!`. A use found only in old texts or in the Bible is `n`
+  (it *arca* for a storage chest).
+- **Judge the gloss when the part of speech disagrees.** When the card's part of speech and its
+  gloss disagree (a noun card glossed as an adjective), judge the meaning the gloss describes.
+- **Gender and number.** A feminine or plural pt card is judged by its meaning, and the cognate
+  by its lemma: when Italian says the feminine with another word (pt *autora*, it *autrice*,
+  not *autore*), label `n` and name it.
 - **A wrong card meaning is not this review's question.** When the card's meaning looks wrong
   for the pt word itself (pt *torrente* on "a volley of gunfire"), judge the cognate against the
   meaning shown, and add `!` with a reason saying the card looks wrong; the card-sense review

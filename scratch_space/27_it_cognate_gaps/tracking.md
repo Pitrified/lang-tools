@@ -16,6 +16,7 @@ Analysis and decisions in [`00_start.md`](00_start.md).
 | -- | ------------ | ------------------------------------ | ----------- |
 | 1  | Rulebook     | [`01_rulebook.md`](01_rulebook.md)   | done        |
 | 2  | Tooling      | [`02_tooling.md`](02_tooling.md)     | done        |
+| 3  | Gold, pilot, batches | [`03_batches.md`](03_batches.md) | in progress |
 
 Later phases (gold, pilot, batches, rebuild) are written when phase 2 closes.
 
@@ -31,3 +32,8 @@ Append-only. Newest at the bottom.
   the plan, for retractions), skill, rulebook page `docs/guides/cognate_gap_review.md`, 9 tests;
   `shared_meaning_review` helpers made public for reuse. `make check` 643 passed, docs build
   clean, worklist 1,610 pairs.
+- 2026-12-25 : phase 3 started ([`03_batches.md`](03_batches.md)): 25 gold labels proposed for the
+  user (15 a, 10 n). Pilot `g0001` (sonnet high): 53 a, 47 n, 21 edge cases; every label read by
+  the main session, all accepted. Its eight rule gaps became six rules in the rulebook (sibling
+  words, a near sense, pronominal and fixed constructions, formal vs archaic, gloss over part of
+  speech, gender and number), matching how the pilot labelled them.
