@@ -31,3 +31,7 @@ Append-only. Newest at the bottom.
   pins read; main-session fixes: *idem* pinned to its adverb sense and the noun "ditto mark"
   retracted; *objectivo* and *actual* (pre-1990 spellings the meaning review dropped) had their
   additions retracted. Later prompts say pre-1990 spellings are `x`. Status 9,969/18,769.
+- 2026-12-25 : wave 2, `s0051` to `s0058` (1,600 cards, B2): about 330 pins, 84 drops, 69 additions,
+  10 lemmas dropped, gold 11/11. Reports and flagged items read, `s0057`'s 19 additions read.
+  Main-session fixes: *carácter* (still pt-PT) and *saraiva* (hail) restored; the prompt's
+  pre-1990 line now names spellings a variety still writes.
