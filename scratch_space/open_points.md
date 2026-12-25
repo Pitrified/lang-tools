@@ -104,17 +104,25 @@ The fix: point each at the doc whose topic it is, or drop it, file by file; and 
 check the "phase N" form so new ones are caught.
 Found in `18_licensing/02_license_files.md`, parked by `18_licensing/00_start.md` Q15.
 
-## Card meanings that look wrong, from the cognate-gap review
+## Drill cards with no card-sense review
 
-The cognate-gap review of `27_it_cognate_gaps` flagged 40 pairs (`!` rows of
-`data/curated/cognate_gap_log.jsonl` whose reason mentions the card) where the pt card's meaning
-looks wrong for the pt word: *ponderado* on "ponderous", *prognóstico* on "omen", *sesta* on
-"doze", *tramar* on "brew", *picante* on "sour or bitter", *torrente* on a volley of gunfire,
-*notoriedade* on a limelight lamp, *conquistar* on "suppress", and more.
-They were all reviewed by the card-sense review before; a fix is a card-sense re-check of those
-cards (`sense_review_cli` re-check), which may pin another sense or drop the link.
-The same review also met two bad it lemmas, *sufficente* (for *sufficiente*) and *numeri* (a
-plural), and it *alcool* beside *alcol*.
+The card-sense worklist holds the most frequent cards and the cards whose meaning has one pt
+word: 7,678 lemmas. The other drill cards, whose meaning has two pt words or more, had their
+meaning's words reviewed (meaning review) but never whether the card shows the right sense.
+On the rebuild of `27_it_cognate_gaps` (2026-12-25), 11,055 of the 18,628 pt drill cards
+(`meaning_review.drill_cards`) are in that state: A1 246, A2 383, B1 774, B2 1,866, C1 3,489,
+C2 4,297. The cognate-gap review met 40 of them showing a wrong meaning (pt *ponderado* on
+"ponderous", *sesta* on "doze").
+A fix is a card-sense review of them by level, A1 first: `sense_review_cli worklist-add` appends
+lemma ids to the worklist, and `serve` or `recheck` then serves them; about 111 batches.
+
+## Bad it lemmas met by the cognate-gap review
+
+The cognate-gap review of `27_it_cognate_gaps` met it *sufficente* (a misspelling of
+*sufficiente*), it *numeri* (a plural stored as a lemma) and it *alcool* beside *alcol*.
+A fix is a drop through the meaning review's tools, or a check of how many such it lemmas there
+are.
+(The 40 pt card meanings the same review flagged as wrong were re-checked in `m0012` to `m0014`.)
 
 ## Plain cognates the look-alike generator misses
 

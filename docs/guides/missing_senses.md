@@ -46,7 +46,9 @@ $CLI recheck --batch m0001 --keys data/work/sense_review/keys_pt.txt
 
 `recheck` skips a lemma whose latest best-sense row was written under the current rulebook, so
 `m0002`, `m0003`, ... walk through the list, and a lemma reviewed by an earlier pass is served
-again whenever the rules have changed since. Measure the cost of the first batch and report it
+again whenever the rules have changed since; `--force` serves the listed lemmas anyway, and
+`worklist-add --language pt --keys <file>` first appends lemmas the worklist never held.
+Measure the cost of the first batch and report it
 before serving the rest.
 
 A batch shows each word as the built corpus holds it, and curated rows only take effect at

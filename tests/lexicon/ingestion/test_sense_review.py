@@ -257,6 +257,12 @@ def test_batch_serves_applies_and_rebuilds(tmp_path: Path) -> None:
     assert card.concept_id is not None
     assert concept_key(card.concept_id) == other
 
+    # under the same rules a re-check skips it, unless forced
+    args = {"batch": "m0002", "lemma_ids": [MANGA], "guide_path": guide}
+    assert not recheck_batch(tmp_path, rebuilt, gold_per_batch=0, **args)
+    forced = recheck_batch(tmp_path, rebuilt, gold_per_batch=0, force=True, **args)
+    assert [item.lemma_id for item in forced] == [MANGA]
+
 
 def test_gold_miss_is_logged(tmp_path: Path) -> None:
     store = _build(tmp_path)
@@ -528,6 +534,15 @@ def test_add_checks_the_concept_and_the_closed_class(tmp_path: Path) -> None:
     card = _build(tmp_path).lemma_card(lemma_id("são", "pt"))
     assert card is not None
     assert card.form_note == "they are"
+
+    # a retraction writes add: false and no pin, and the link is gone at build
+    rows = add_sense(tmp_path, store, "são", "pt", be, reason="undo", retract=True)
+    assert [(type(row).__name__, getattr(row, "add", None)) for row in rows] == [
+        ("SenseAddition", False)
+    ]
+    rebuilt = _build(tmp_path)
+    senses = rebuilt.senses_for_lemma(lemma_id("são", "pt"))
+    assert be not in {concept_key(sense.concept_id) for sense in senses}
 
 
 def test_a_closed_class_word_takes_a_curated_concept(tmp_path: Path) -> None:

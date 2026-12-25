@@ -46,3 +46,9 @@ Append-only. Newest at the bottom.
   shows the best sense (*indiretto*, *ingannare*, *media*), all to an equal or better sense, and
   it cards are not drilled, so it stays as is. 40 card meanings flagged as wrong for the pt
   word went to `open_points.md` for a card-sense re-check. Gold still awaits the user's read.
+- 2026-12-25 : the 40 card meanings flagged as wrong: 36 were never card-sense reviewed (cards whose
+  meaning has several pt words sit off the sense worklist; 11,055 drill cards in all, now an open
+  point). Added `sense_review_cli worklist-add`, `recheck --force` and `add --retract`, with tests
+  and docs; re-check `m0012` to `m0014` (sonnet high): 22 pins, 23 drops, 11 additions, gold 6/6.
+  Main-session fix: pt *cambial* (a noun) had been added to the noun "act of exchanging"; re-linked
+  to "bill of exchange" (pinned) and the wrong links retracted.

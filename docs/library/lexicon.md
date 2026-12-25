@@ -714,8 +714,10 @@ build as curated inputs. Hidden gold lemmas score the card each label leads to. 
 are in [Reviewing card senses](../guides/sense_review.md).
 
 A lemma already reviewed is served again by `recheck`, which picks listed lemmas whose
-latest `BestSense` row predates the current rulebook; `worklist-removed` first appends the
-lemmas a review removed, which are served with the links it dropped. A second review of the
+latest `BestSense` row predates the current rulebook, or any listed lemma with `--force`, for
+new evidence that a card is wrong; `worklist-removed` first appends the lemmas a review removed,
+which are served with the links it dropped, and `worklist-add` appends listed lemmas the
+worklist never held. A second review of the
 same lemmas (`recheck --shadow`, applied with `--shadow`) writes no curated row, only each
 item's outcome to `sense_review_shadow_log.jsonl`, and `agreement` compares it with the
 first review: how often two reviewers reach the same card, drops and addition under the
@@ -723,8 +725,9 @@ same rules. The method is in [Missing senses](../guides/missing_senses.md).
 
 A wrong verdict is corrected by hand with a later row, since only the latest row counts in
 each file: `sense_review_cli restore` writes a `drop: false` row that brings a dropped sense
-back, with its lemma, `pin` pins another sense, `add` links and pins a missing meaning, and
-`drop` drops a wrong link met outside a batch.
+back, with its lemma, `pin` pins another sense, `add` links and pins a missing meaning
+(`add --retract` takes back an addition, since an addition wins over a drop), and `drop` drops
+a wrong link met outside a batch.
 
 ## Ingestion
 

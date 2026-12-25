@@ -834,12 +834,15 @@ def recheck_batch(
     size: int = DEFAULT_BATCH_SIZE,
     gold_per_batch: int = DEFAULT_GOLD_PER_BATCH,
     shadow: bool = False,
+    force: bool = False,
 ) -> list[SenseBatchItem]:
     """Serve reviewed worklist lemmas again, as a re-check or a second review.
 
     A re-check picks the next ``size`` of ``lemma_ids`` that are on the worklist,
     not pending, and whose latest `BestSense` row was not written under the
     current guide; `apply_batch` then appends rows, and the latest row wins.
+    With ``force``, a re-check also serves lemmas done under the current guide,
+    for new evidence that a label is wrong rather than a rule change.
 
     A second review (``shadow``) picks the next ones not yet in a second-review
     batch under the current guide, whatever their rows, and is applied with
@@ -855,6 +858,7 @@ def recheck_batch(
         size: Lemmas to reserve.
         gold_per_batch: Hidden gold lemmas to mix in.
         shadow: Serve a second review.
+        force: Serve lemmas done under the current guide too (re-check only).
 
     Returns:
         The batch items (empty when every lemma is done or pending).
@@ -882,6 +886,8 @@ def recheck_batch(
                 for row in (read_jsonl(BestSense, path) if path.exists() else [])
             }
             done = {lid for lid, row_sha in latest.items() if row_sha == sha}
+            if force:
+                done = set()
         by_id = {item.lemma_id: item for item in load_worklist(data_fol)}
         picked = [
             by_id[lid]
@@ -1336,12 +1342,15 @@ def add_sense(
     *,
     reason: str,
     form_note: str = "",
+    retract: bool = False,
 ) -> list[SenseAddition | BestSense]:
     """Link a lemma to a concept and pin it as the card; return the rows written.
 
     The link applies at the next build (`sense_additions`), which creates the
     lemma when the corpus lacks it; the pin keys on the concept, so it applies
     to the new sense in the same build.
+    With ``retract``, the row is ``add: false`` instead, which takes back an
+    earlier addition of the same link, and no pin is written.
 
     Raises:
         CorrectionError: When the concept does not exist, or the word is a
@@ -1359,12 +1368,17 @@ def add_sense(
         concept_key=key,
         word=word,
         language=language,
+        add=not retract,
         form_note=form_note,
         reason=reason,
         status="accepted",
         model=CORRECTION_MODEL,
         batch=CORRECTION_BATCH,
     )
+    if retract:
+        with locked(data_fol, WORK_SUBDIR):
+            append_rows(curated_path(data_fol, SENSE_ADDITIONS_FILE), [addition])
+        return [addition]
     pin = BestSense(
         lemma_id=target,
         concept_key=key,
