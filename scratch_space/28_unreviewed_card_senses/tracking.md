@@ -35,3 +35,9 @@ Append-only. Newest at the bottom.
   10 lemmas dropped, gold 11/11. Reports and flagged items read, `s0057`'s 19 additions read.
   Main-session fixes: *carácter* (still pt-PT) and *saraiva* (hail) restored; the prompt's
   pre-1990 line now names spellings a variety still writes.
+- 2026-12-25 : wave 3, `s0059` to `s0066` (1,600 cards, B2 into C1): about 225 pins, 55 drops,
+  97 additions, 9 lemmas dropped (pre-1990 *táctica*, *correctamente*, *detective*, *adoptar*,
+  *afectar*; none still written by a variety), gold 11/11. A word-class sweep over every addition of
+  waves 2 and 3 found two mismatches: *invertido* kept (its card is mistyped as an adverb),
+  *antecipado* moved from an adverb to the adjective "before the expected time". *elitista* (dropped
+  for lack of an adjective concept) restored with the noun "an elitist".
