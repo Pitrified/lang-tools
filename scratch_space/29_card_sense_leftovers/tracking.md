@@ -14,7 +14,7 @@ open points closed. Analysis and decisions in [`00_start.md`](00_start.md).
 
 | #  | Phase                 | Plan                                     | Status  |
 | -- | --------------------- | ---------------------------------------- | ------- |
-| 1  | Re-check flagged      | [`01_recheck.md`](01_recheck.md)         | planned |
+| 1  | Re-check flagged      | [`01_recheck.md`](01_recheck.md)         | done    |
 | 2  | Concept additions     | [`02_concepts.md`](02_concepts.md)       | planned |
 | 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | planned |
 
@@ -27,3 +27,9 @@ Append-only. Newest at the bottom.
 - 2026-12-25 : bootstrapped the folder from the open point "Card-sense leftovers from the full
   drill-card pass"; Q1 to Q4 answered (proposals read by the user, all 455 flagged cards,
   acronym point closed without a rule, 0.16.0).
+- 2026-12-25 : phase 1 - served the 455 flagged cards as forced re-checks `m0015` to `m0017`
+  (152, 152, 151, plus 2 gold each); sonnet high. 353 kept, 5 pinned, 13 senses dropped, 5 lemmas
+  dropped (*projectar*, *burundi*, *min*, *jan*, *fev*), 92 meanings added (*crasso* "egregious",
+  *constipação* BR "constipation", *oculto* "hidden"), gold 6/6. Word-class sweep: only real-class
+  fixes and words with both classes. 29 `concept` lines written to the notes files. *carbohidrato*'s
+  addition retracted (Spanish spelling; its card goes at the rebuild).
