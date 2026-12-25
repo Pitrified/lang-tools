@@ -1,5 +1,5 @@
 ---
-status: in progress
+status: done
 ---
 
 # Phase 2 - concept additions
@@ -24,3 +24,9 @@ Context: [`00_start.md`](00_start.md) Q1; depends on [`01_recheck.md`](01_rechec
 ## Done when
 
 - The accepted concepts exist after a rebuild and the pt cards show them.
+
+## What the implementation found
+
+- `sense_review_cli add` checks the concept against the built store, so a new concept needs a
+  rebuild before a word can link to it. The concepts were written, the corpus rebuilt and
+  re-parquetized, then the 24 pt words linked and pinned.

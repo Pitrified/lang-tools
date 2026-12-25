@@ -15,8 +15,8 @@ open points closed. Analysis and decisions in [`00_start.md`](00_start.md).
 | #  | Phase                 | Plan                                     | Status  |
 | -- | --------------------- | ---------------------------------------- | ------- |
 | 1  | Re-check flagged      | [`01_recheck.md`](01_recheck.md)         | done    |
-| 2  | Concept additions     | [`02_concepts.md`](02_concepts.md)       | in progress |
-| 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | planned |
+| 2  | Concept additions     | [`02_concepts.md`](02_concepts.md)       | done    |
+| 3  | Rebuild, release      | [`03_release.md`](03_release.md)         | in progress |
 
 Status values: draft / planned / in progress / done / superseded / discarded.
 
@@ -37,3 +37,8 @@ Append-only. Newest at the bottom.
   *tarry*, *delay*, *bid*): none has an existing concept. Collected in
   [`02.1_proposals.md`](02.1_proposals.md), 24 recommended to add, 5 to skip; waiting for the
   user's read.
+- 2026-12-25 : phase 2 - user took the recommendations: 24 `ConceptAddition` rows written
+  (`model: manual`, batch `29_card_sense_leftovers`), the corpus rebuilt so they exist (concept
+  additions 66 to 90, 0 stale), then the 24 pt words linked and pinned with `sense_review_cli add`.
+  `docs/library/lexicon.md` names the reviewed-proposal route. Skipped: *safa*, *granel*,
+  *estranhar*, *serigrafista*, *fiar*.
