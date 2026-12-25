@@ -25,3 +25,9 @@ Append-only. Newest at the bottom.
   Phase 1 done: `data/work/sense_review/keys_28_pt.txt` (11,055 lemma ids, A1 first, then by
   sense frequency) appended with `worklist-add`; status 8,369/18,769, so 655 of them already had
   a best-sense row from other reviews and 10,400 are left, about 52 batches from `s0043`.
+- 2026-12-25 : wave 1, `s0043` to `s0050` (1,600 cards, A1 to B1 and the start of B2; sonnet high,
+  `s0047` at medium): about 310 pins, 46 drops, 37 additions, 9 lemmas dropped (single letters,
+  month abbreviations), gold 11/11 on the batches with gold. Reports, flagged items and 20 sampled
+  pins read; main-session fixes: *idem* pinned to its adverb sense and the noun "ditto mark"
+  retracted; *objectivo* and *actual* (pre-1990 spellings the meaning review dropped) had their
+  additions retracted. Later prompts say pre-1990 spellings are `x`. Status 9,969/18,769.
